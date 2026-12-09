@@ -124,6 +124,102 @@ footer{margin-top:7px}
  .bottom .cabinet{padding:6px}
  footer{margin-top:4px}
 }
+
+/* Portrait-phone fit: compress the complete cabinet into one viewport. */
+@media (max-width:760px) and (orientation:portrait){
+ html,body{height:100%;min-height:0;overflow:hidden}
+ body{min-height:0}
+ .machine{
+   height:100dvh;min-height:0;max-width:none;
+   padding:4px 6px;display:flex;flex-direction:column;gap:4px;
+   overflow:hidden
+ }
+ .marquee{flex:0 0 auto;padding:3px 8px 2px;border-width:2px;border-radius:9px;box-shadow:inset 0 0 0 1px #ffe69a55,0 3px 0 #553718}
+ .title{font-size:clamp(17px,5vw,23px);letter-spacing:2px;line-height:1.1}
+ .subtitle{font-size:6px;letter-spacing:2px;margin-top:0}
+ .statusbar{flex:0 0 auto;margin:0;gap:4px;align-items:center}
+ .credits{gap:4px}
+ .medalbox{padding:3px 6px;min-width:0;border-radius:6px}
+ .medalbox small{font-size:6px;letter-spacing:.4px}
+ .medalbox strong{font-size:13px;line-height:1.1}
+ .creditadd{width:32px;height:25px;font-size:8px}
+ .roundinfo{font-size:8px;line-height:1.35}
+ .stage{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:5px;align-items:stretch}
+ .cabinet{padding:6px;border-radius:9px;border-width:1px}
+ .stage>.cabinet{min-height:0;display:flex;flex-direction:column}
+ .sectionhead{margin-bottom:4px;gap:3px}
+ .sectionhead b{font-size:8px;letter-spacing:.5px}
+ .tag{font-size:6px;padding:2px 4px}
+ .cardwrap{padding:5px;border-radius:7px}
+ .numbers{gap:3px}
+ .spot{font-size:clamp(15px,4.7vw,23px);border-radius:5px;border-width:1px}
+ .boardtools{gap:3px;margin-top:5px}
+ .zonebtn{padding:4px 1px;font-size:8px;border-radius:5px}
+ .zonebtn span{font-size:6px;margin-top:0}
+ .controls{gap:4px;margin-top:5px}
+ .controlbox{padding:4px;border-radius:6px}
+ .controlbox small{font-size:6px;letter-spacing:0}
+ .betrow{gap:3px;margin-top:2px}
+ .betrow strong{font-size:13px}
+ .mini{width:24px;height:23px;font-size:14px;border-radius:5px}
+ .start{padding:7px 3px;font-size:10px;letter-spacing:1px;border-radius:6px;box-shadow:0 2px 0 #8c4c16}
+ .message{font-size:8px;line-height:1.25;min-height:0;margin-top:4px}
+ .rightcol{min-height:0;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:5px}
+ .rightcol .cabinet{min-height:0;padding:5px}
+ .drawpanel{display:flex;flex-direction:column;justify-content:flex-start}
+ .drawpanel:before{inset:22px 4% 4px}
+ .wheel{width:min(34vw,150px);max-width:100%;margin:2px auto 1px;border-width:5px;flex:0 1 auto}
+ .pocket{font-size:7px}
+ .hub{font-size:9px}
+ .drawresult{font-size:9px;min-height:12px}
+ .ballcount{font-size:7px;margin-top:1px}
+ .drawlog{gap:3px;margin-top:3px}
+ .drawlog i{width:17px;height:17px;font-size:7px}
+ .features{gap:3px;align-content:start}
+ .feature{padding:4px 3px;font-size:7px;border-radius:4px}
+ .feature em{font-size:6px}
+ .rightcol .message{font-size:7px}
+ .bottom{flex:0 0 auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0}
+ .bottom .cabinet{min-width:0;padding:4px;border-radius:7px}
+ .bottom .sectionhead{margin-bottom:3px;gap:2px}
+ .bottom .sectionhead b{font-size:7px;letter-spacing:0}
+ .bottom .tag{font-size:5px;padding:1px 3px}
+ .bottom .bonusgrid{gap:1px}
+ .bottom .bonusgrid span{font-size:6px;border-radius:2px;border-width:1px}
+ .bottom .payout{font-size:6px;line-height:1.25}
+ .bottom .ridebtn{font-size:6px;padding:4px 1px;margin-top:3px;border-radius:4px}
+ .history{gap:1px}
+ .historyrow{grid-template-columns:1fr auto;gap:1px;padding:2px 0;font-size:6px}
+ .historyrow span{display:none}
+ .historyrow strong{font-size:6px}
+ footer{flex:0 0 auto;font-size:5px;letter-spacing:.6px;margin:0;line-height:1}
+}
+@media (max-width:760px) and (orientation:portrait) and (max-height:700px){
+ .machine{gap:3px;padding:3px 5px}
+ .marquee{padding:2px 6px 1px}
+ .title{font-size:17px}
+ .statusbar{transform:scale(.94);transform-origin:left center}
+ .stage{gap:4px}
+ .cabinet{padding:4px}
+ .cardwrap{padding:4px}
+ .numbers{gap:2px}
+ .spot{font-size:clamp(14px,4.3vw,20px)}
+ .boardtools{margin-top:3px}
+ .zonebtn{padding:3px 1px}
+ .controls{gap:3px;margin-top:3px}
+ .controlbox{padding:3px}
+ .start{padding:6px 2px}
+ .wheel{width:min(31vw,125px)}
+ .bottom .cabinet{padding:3px}
+}
+@media (max-width:760px) and (orientation:portrait) and (max-height:590px){
+ .machine{gap:2px;padding:2px 4px}
+ .marquee{display:none}
+ .stage{gap:3px}
+ .wheel{width:min(27vw,105px)}
+ .bottom .payout{font-size:5px}
+ footer{display:none}
+}
 </style></head>
 <body><main class="machine">
 <header class="marquee"><div class="title">BINGO <span>GALAXY</span></div><div class="subtitle">COSMIC MEDAL CHALLENGE</div></header>
