@@ -1,28 +1,28 @@
 # BINGO GALAXY 🌌
 
-宇宙をテーマにした、スマートフォン対応のブラウザビンゴゲームです。
+セガのメダルゲーム「BINGO GALAXY」（2007年稼働）を参考にした、ファンメイドのブラウザ再現ゲームです。オリジナルの画面・演出で、メダルゲームらしい5球抽選とフィーチャーを楽しめます。
 
 ## Play
-**https://kurimob-cmd.github.io/BingoGalaxy/**
+https://kurimob-cmd.github.io/BingoGalaxy/
 
-## Features
-- 1〜75の数字をランダム抽選するクラシックな75-ball Bingo
-- 5×5カード（中央はFREE）
-- 呼ばれた数字の自動・手動マーキング
-- 縦・横・斜めのビンゴ判定
-- スコア、抽選履歴、10回抽選ミッション
-- 効果音のON/OFF、スマートフォン・PC対応
-- サーバー不要。HTML/CSS/JavaScriptだけで動作
+## Gameplay
+- 10枚からベットしてラウンド開始（+100枚で練習用メダルを補充）
+- 緑ボール3球、黄/緑ボール1球、赤/緑ボール1球の順で抽選
+- RETURNは再投入
+- 25スポットのメインカードとボーナスカード
+- ZONE A〜Dの数字回転操作
+- 4-DIAMOND、5-SPOTS、ODDS UP、W-NUMBERS、RED CROSSなどのフィーチャー
+- ビンゴ配当、ボーナスカード、ライドゲーム
+- スマートフォン・PC対応。HTML/CSS/JavaScriptのみで動作
 
 ## Run locally
-```bash
-git clone https://github.com/kurimob-cmd/BingoGalaxy.git
-cd BingoGalaxy
-```
 `index.html` をブラウザで開くだけで遊べます。
 
 ## GitHub Pages
-Repository Settings → Pages → Deploy from a branch → `main` / `/(root)` を選択してください。
+Repository Settings → Pages → Source: **GitHub Actions** を選択してください。 `.github/workflows/pages.yml` で main への push 時に自動デプロイします。
+
+## Note
+本作はオリジナル実装によるファンメイドのゲーム再現です。SEGAの公式ゲームではなく、実機の抽選確率・配当・全演出を完全再現するものではありません。
 
 ---
 Made for the joy of playing. ✦
