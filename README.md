@@ -8,7 +8,7 @@ https://kurimob-cmd.github.io/BingoGalaxy/
 
 ## Implemented systems
 
-- **BET phase**: 10枚から開始。BET +1 / +10で追加投入し、オッズとFEATUREをランダムに変化・上位化。
+- **BET phase**: 10枚から開始。BET +1 / +10で追加投入し、オッズとFEATUREをランダムに変化・上位化。練習用クレジットは+100で補充。
 - **5-ball draw**: 1〜3球目は緑、4球目は黄/緑、5球目は赤/緑。RETURN時はボール色・番号を再抽選。
 - **Spot bingo**: 横・縦の3〜5連続を判定。オッズ10〜300、3スポットを基準に4スポット×3、5スポット×8（300オッズ時は×10）。
 - **Super lines**: 常時2本の2倍ライン。SUPER LINE / HYPER LINEで追加・強化するラインを実装。
