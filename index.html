@@ -333,15 +333,136 @@ footer{margin-top:7px}
   .bottom .sectionhead b { font-size:6px; }
 }
 
+
+/* ===== Portrait phone layout v2: full-viewport cabinet, no dead space ===== */
+.mainpanel{display:contents}
+button.creditadd{width:48px;height:34px;padding:0}
+@media (max-width:760px) and (orientation:portrait){
+ html,body{width:100%;height:100%;min-height:0;overflow:hidden}
+ body{overscroll-behavior:none}
+ .machine{box-sizing:border-box;width:100%;max-width:none;height:100vh;height:100dvh;min-height:0;
+  padding:max(5px,env(safe-area-inset-top)) 6px max(5px,env(safe-area-inset-bottom));
+  display:grid;gap:5px;overflow:hidden;
+  grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);
+  grid-template-rows:auto auto minmax(0,1.34fr) minmax(0,.84fr) auto minmax(0,.9fr) auto;
+  grid-template-areas:"marquee marquee" "status status" "card draw" "controls features" "message message" "bottom bottom" "footer footer"}
+ .stage,.rightcol,.stage>section.cabinet{display:contents}
+ .marquee{grid-area:marquee;padding:5px 8px 4px;border-width:2px;border-radius:10px}
+ .marquee:before,.marquee:after{display:none}
+ .title{font-size:clamp(20px,5.8vw,26px);line-height:1.05;letter-spacing:2px}
+ .subtitle{margin-top:1px;font-size:7px;letter-spacing:2.5px}
+ .statusbar{grid-area:status;margin:0;gap:6px;align-items:stretch;transform:none}
+ .credits{flex:1;min-width:0;gap:5px;align-items:stretch}
+ .medalbox{flex:1;min-width:0;padding:4px 8px;border-radius:7px}
+ .medalbox small{font-size:7px;letter-spacing:.4px;white-space:nowrap}
+ .medalbox strong{font-size:16px;line-height:1.15}
+ .statusbar .creditadd{flex:0 0 46px;width:46px;height:auto;padding:0;font-size:10.5px;border-radius:7px}
+ .roundinfo{font-size:8.5px;line-height:1.45;white-space:nowrap;align-self:center}
+ .sectionhead{margin-bottom:5px;gap:3px;flex:0 0 auto}
+ .sectionhead b{font-size:8.5px;letter-spacing:.4px;white-space:nowrap}
+ .tag{padding:2px 5px;font-size:6px;white-space:nowrap}
+ /* main card panel */
+ .mainpanel{grid-area:card;min-width:0;min-height:0;display:flex;flex-direction:column;
+  background:linear-gradient(145deg,#1a2b4e,#0a142b);border:1px solid #45618b;border-radius:10px;padding:7px}
+ .cardwrap{flex:1;min-height:0;display:flex;padding:6px;border-radius:8px}
+ .numbers{flex:1;width:100%;gap:3px;grid-template-rows:repeat(5,minmax(0,1fr))}
+ .spot{aspect-ratio:auto;min-height:0;font-size:clamp(17px,5vw,24px);border-width:1px;border-radius:6px}
+ .boardtools{gap:4px;margin-top:6px;flex:0 0 auto}
+ .zonebtn{min-width:0;padding:6px 1px;font-size:10px;border-radius:6px;line-height:1.25}
+ .zonebtn span{font-size:7px;margin-top:1px}
+ /* draw panel */
+ .drawpanel{grid-area:draw;min-width:0;min-height:0;padding:7px;border-width:1px;border-radius:10px;
+  display:flex;flex-direction:column;justify-content:space-evenly}
+ .drawpanel:before{inset:36px 3% 5px}
+ .wheel{width:min(168px,96%,21dvh);flex:0 0 auto;margin:2px auto;border-width:5px}
+ .hub{font-size:10px}
+ .drawresult{min-height:14px;font-size:10px}
+ .ballcount{margin-top:1px;font-size:7.5px}
+ .drawlog{gap:4px;margin-top:4px}
+ .drawlog i{width:19px;height:19px;font-size:8px}
+ /* controls panel */
+ .controls{grid-area:controls;min-width:0;min-height:0;margin:0;gap:6px;
+  grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);grid-template-rows:minmax(0,1fr) auto;
+  background:linear-gradient(145deg,#1a2b4e,#0a142b);border:1px solid #45618b;border-radius:10px;padding:7px}
+ .controlbox{min-width:0;padding:6px;border-radius:8px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+ .controlbox small{font-size:7px;letter-spacing:.2px;white-space:nowrap;overflow:hidden}
+ .betrow{gap:3px;margin-top:0;align-items:center}
+ .betrow strong{flex:1;min-width:0;text-align:center;font-size:18px}
+ .controls .mini{flex:0 0 26px;width:26px;height:50px;font-size:16px;border-radius:7px;padding:0}
+ .controls .controlbox:nth-child(2) .mini{flex:1 1 0;width:auto;min-width:0;padding:0;font-size:11px;letter-spacing:-.5px}
+ .start{grid-column:1/-1;padding:0;height:58px;font-size:14px;letter-spacing:1.5px;border-radius:9px}
+ /* features panel */
+ .featurepanel{grid-area:features;min-width:0;min-height:0;padding:7px;border-width:1px;border-radius:10px;
+  display:flex;flex-direction:column}
+ .features{flex:1;min-height:0;gap:3px;grid-template-rows:repeat(8,minmax(0,1fr));align-content:stretch}
+ .feature{min-width:0;min-height:0;padding:2px 3px;border-radius:5px;font-size:clamp(6px,1.65vw,6.8px);letter-spacing:-.3px;white-space:nowrap;overflow:hidden}
+ .feature em{font-size:7px}
+ .featurepanel .tag{display:none}
+ .featurepanel .message{flex:0 0 auto;margin-top:5px;min-height:0;font-size:8px;line-height:1.3}
+ #message{grid-area:message;margin:0;padding:1px 4px;min-height:0;font-size:10.5px;line-height:1.35}
+ /* bottom row */
+ .bottom{grid-area:bottom;min-width:0;min-height:0;margin:0;gap:5px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bottom .cabinet{min-width:0;min-height:0;padding:6px;border-width:1px;border-radius:9px;display:flex;flex-direction:column}
+ .bottom .sectionhead{margin-bottom:4px}
+ .bottom .sectionhead b{font-size:7.5px;letter-spacing:.2px}
+ .bottom .tag{font-size:5.5px;padding:1px 4px}
+ .bonusgrid{flex:1;min-height:0;gap:2px;grid-template-rows:repeat(5,minmax(0,1fr))}
+ .bottom .bonusgrid span{aspect-ratio:auto;min-width:0;min-height:0;font-size:9px;border-radius:3px}
+ .bottom .payout{font-size:8px;line-height:1.4;overflow:hidden}
+ #bonusinfo{flex:0 0 auto;margin-top:4px;font-size:7px;line-height:1.3}
+ .history{flex:1;min-height:0;gap:2px;align-content:start}
+ .historyrow{grid-template-columns:minmax(0,1fr) auto;gap:2px;padding:3px 0;font-size:7px}
+ .historyrow span{display:none}
+ .historyrow strong{font-size:7.5px}
+ .bottom .ridebtn{margin-top:auto;padding:7px 2px;font-size:7.5px;line-height:1.25;border-radius:6px}
+ footer{grid-area:footer;margin:0;font-size:6px;line-height:1;letter-spacing:.8px}
+}
+@media (max-width:760px) and (orientation:portrait) and (max-height:740px){
+ .machine{gap:4px;padding-top:4px;padding-bottom:4px;
+  grid-template-rows:auto auto minmax(0,1.24fr) minmax(0,.96fr) auto minmax(0,.82fr) auto}
+ .marquee{padding:3px 7px 2px}.title{font-size:19px}.subtitle{font-size:6px}
+ .medalbox strong{font-size:14px}
+ .mainpanel,.drawpanel,.controls,.featurepanel{padding:5px}
+ .wheel{width:min(150px,94%,20dvh)}
+ .zonebtn{padding:4px 1px}.zonebtn span{font-size:6px}
+ .mini{height:31px}.start{height:44px;font-size:12px}
+ .feature{font-size:6.2px}
+ #message{font-size:9.5px}
+ .bottom .cabinet{padding:4px}
+ .bottom .payout{font-size:7px;line-height:1.3}
+}
+@media (max-width:760px) and (orientation:portrait) and (max-height:620px){
+ .machine{grid-template-rows:auto minmax(0,1.34fr) minmax(0,.84fr) auto minmax(0,.9fr);
+  grid-template-areas:"status status" "card draw" "controls features" "message message" "bottom bottom"}
+ .marquee,footer{display:none}
+ .wheel{width:min(135px,92%,19dvh)}
+ .drawlog i{width:16px;height:16px}
+ .start{height:40px}
+}
+@media (max-width:365px) and (orientation:portrait){
+ .machine{padding-left:4px;padding-right:4px;gap:4px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+ .sectionhead b{font-size:7px}.tag{display:none}
+ .spot{font-size:16px}
+ .feature{font-size:5.8px;padding:1px 2px}
+ .controlbox{padding:4px}
+ .controlbox small{font-size:5.5px}
+ .controls .mini{height:38px;flex-basis:23px;width:23px}
+ .betrow strong{font-size:16px}
+ .controlbox small{font-size:6px}
+ .mini{flex-basis:27px;width:27px}
+ .bottom .sectionhead b{font-size:6.5px}
+ .bottom .bonusgrid span{font-size:8px}
+ .bottom .payout{font-size:6.5px}
+}
 </style></head>
 <body><main class="machine">
 <header class="marquee"><div class="title">BINGO <span>GALAXY</span></div><div class="subtitle">COSMIC MEDAL CHALLENGE</div></header>
 <div class="statusbar"><div class="credits"><div class="medalbox"><small>MEDAL CREDIT</small><strong id="credits">500</strong></div><div class="medalbox"><small>LAST WIN</small><strong id="lastwin">0</strong></div><button class="mini creditadd" id="creditadd" title="練習用メダルを100枚追加">+100</button></div><div class="roundinfo">ROUND <b id="round">00</b><br><span id="phase">BET TIME</span></div></div>
 <div class="stage">
-<section class="cabinet"><div class="sectionhead"><b>MAIN BINGO CARD</b><span class="tag" id="cardtag">YOUR CARD</span></div><div class="cardwrap"><div class="numbers" id="maincard"></div></div><div class="boardtools"><button class="zonebtn" data-zone="0">A <span>左上ZONE</span></button><button class="zonebtn" data-zone="1">B <span>右上ZONE</span></button><button class="zonebtn" data-zone="2">C <span>左下ZONE</span></button><button class="zonebtn" data-zone="3">D <span>右下ZONE</span></button></div>
+<section class="cabinet"><div class="mainpanel"><div class="sectionhead"><b>MAIN BINGO CARD</b><span class="tag" id="cardtag">YOUR CARD</span></div><div class="cardwrap"><div class="numbers" id="maincard"></div></div><div class="boardtools"><button class="zonebtn" data-zone="0">A <span>左上ZONE</span></button><button class="zonebtn" data-zone="1">B <span>右上ZONE</span></button><button class="zonebtn" data-zone="2">C <span>左下ZONE</span></button><button class="zonebtn" data-zone="3">D <span>右下ZONE</span></button></div></div>
 <div class="controls"><div class="controlbox"><small>BET MEDALS (MIN 10)</small><div class="betrow"><button class="mini" id="betminus">−</button><strong id="bet">10</strong><button class="mini" id="betplus">＋</button></div></div><div class="controlbox"><small>GAME CONTROL</small><div class="betrow"><button class="mini" id="addbet" title="追加BET">+1</button><button class="mini" id="add100">+10</button><button class="mini" id="sound">♫</button><button class="mini" id="help">?</button></div></div><button class="start" id="start">▶ START GAME</button></div><div class="message" id="message">BETを決めて START GAME！ まずは緑のボール3球から。</div></section>
 <aside class="rightcol"><section class="cabinet drawpanel"><div class="sectionhead"><b>COSMIC BALL LOTTERY</b><span class="tag" id="ballphase">READY</span></div><div class="wheel" id="wheel"><div class="hub">BG</div><div class="pocket">1</div><div class="pocket">2</div><div class="pocket">3</div><div class="pocket">4</div><div class="pocket">5</div><div class="pocket">6</div><div class="pocket">7</div><div class="pocket">8</div><div class="ball" id="ball"></div></div><div class="drawresult" id="drawresult">READY FOR LAUNCH</div><div class="ballcount" id="ballcount">BALL 0 / 5</div><div class="drawlog" id="drawlog"><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></div></section>
-<section class="cabinet"><div class="sectionhead"><b>FEATURE SYSTEM</b><span class="tag">ACTIVE LIGHTS</span></div><div class="features" id="features"></div><div class="message" id="featuremsg">点灯したフィーチャーがゲーム中に発動！</div></section></aside>
+<section class="cabinet featurepanel"><div class="sectionhead"><b>FEATURE SYSTEM</b><span class="tag">ACTIVE LIGHTS</span></div><div class="features" id="features"></div><div class="message" id="featuremsg">点灯したフィーチャーがゲーム中に発動！</div></section></aside>
 </div>
 <div class="bottom"><section class="cabinet"><div class="sectionhead"><b>BONUS CARD</b><span class="tag" id="bonusstatus">STANDBY</span></div><div class="bonusgrid" id="bonuscard"></div><div class="payout" id="bonusinfo">ボーナスカードがビンゴになるとボーナスゲーム突入！</div></section><section class="cabinet"><div class="sectionhead"><b>RECENT GAMES</b><span class="tag">LAST 4</span></div><div id="history" class="history"></div></section><section class="cabinet"><div class="sectionhead"><b>MEDAL BANK</b><span class="tag">PAYOUT</span></div><div class="payout">通常：3 SPOT＝オッズ、4 SPOT＝×3、5 SPOT＝×8（オッズ300時は3000）。<br>RIDE：3 SPOT＝BET×1.5/2/3/5、4 SPOT＝×3、5 SPOT＝×8。JP＝BET×50、SUPER JP＝30,000枚。<br><button class="ridebtn" id="ride" disabled>★ RIDE GAME（WINを全BET）</button></div></section></div>
 <footer>SEGA-STYLE MEDAL BINGO SIMULATOR · FAN-MADE BROWSER GAME</footer></main>
@@ -362,7 +483,9 @@ function bonusLines(){let n=0;for(let r=0;r<5;r++)if(Array.from({length:5},(_,c)
 function selectFeatures(){features=[];for(let k of Object.keys(groups))if(Math.random()<.43)features.push(groups[k][rand(groups[k].length)])}
 function upgrade(){let p=upgrades.filter(x=>features.includes(x[0]));if(p.length){let x=p[rand(p.length)];features[features.indexOf(x[0])]=x[1];return x[0]+' → '+x[1]}let free=Object.keys(groups).filter(k=>!features.some(x=>groups[k].includes(x)));if(free.length){let g=free[rand(free.length)],v=groups[g][rand(groups[g].length)];features.push(v);return v+' GET'}return 'ODDS UP'}
 function renderFeatures(){$('features').innerHTML=featureNames.map(n=>'<div class="feature '+(features.includes(n)?'on':'')+'"><span>'+n+'</span><em>'+(features.includes(n)?'●':'○')+'</em></div>').join('');$('featuremsg').textContent=(roulette?'ROULETTE '+roulette+' / ':'')+'ODDS '+odds+' / '+(features.join(' · ')||'NO FEATURE')}
-function renderWheel(){let w=$('wheel');w.querySelectorAll('.pocket').forEach(x=>x.remove());for(let n=1;n<=25;n++){let ring=n<=10?0:n<=20?1:2,count=ring===2?5:10,i=ring===0?n-1:ring===1?n-11:n-21,a=i/count*Math.PI*2-Math.PI/2,r=ring===0?88:ring===1?61:34,s=ring===2?19:21,p=document.createElement('div');p.className='pocket';p.textContent=n;p.style.cssText='width:'+s+'px;height:'+s+'px;left:calc(50% - '+s/2+'px);top:calc(50% - '+s/2+'px);transform:translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px)';w.appendChild(p)}}
+function pocketGeo(n){let w=$('wheel'),size=w.clientWidth||210,ring=n<=10?0:n<=20?1:2,count=ring===2?5:10,i=ring===0?n-1:ring===1?n-11:n-21,a=i/count*Math.PI*2-Math.PI/2,r=size*(ring===0?.415:ring===1?.29:.16),p=Math.max(13,Math.round(size*(ring===2?.095:.105)));return{a:a,r:r,s:p}}
+function renderWheel(){let w=$('wheel');w.querySelectorAll('.pocket').forEach(x=>x.remove());for(let n=1;n<=25;n++){let g=pocketGeo(n),p=document.createElement('div');p.className='pocket';p.textContent=n;p.style.cssText='width:'+g.s+'px;height:'+g.s+'px;left:calc(50% - '+g.s/2+'px);top:calc(50% - '+g.s/2+'px);font-size:'+Math.max(6,g.s*.44)+'px;transform:translate('+Math.cos(g.a)*g.r+'px,'+Math.sin(g.a)*g.r+'px)';w.appendChild(p)}}
+let wheelResize;addEventListener('resize',()=>{clearTimeout(wheelResize);wheelResize=setTimeout(renderWheel,120)});
 function renderCards(){let stars=new Set([0,6,12,18,24,4,8,16,20]);$('cardtag').textContent=ride?'RIDE / JACKPOT TARGETS':'YOUR CARD';$('maincard').innerHTML=mainCard.map((n,i)=>'<div class="spot '+(marks.has(n)?'hit ':'')+(stars.has(i)?'superline ':'')+(rotatingCells.has(i)?'rotating ':'')+(ride&&[2,22,10,14,12].includes(i)?'jackpot-target ':'')+(ride&&i===12?'jackpot-center':'')+'">'+n+'</div>').join('');$('bonuscard').innerHTML=bonusCard.map(n=>'<span class="'+(bonusMarks.has(n)?'hit':'')+'">'+n+'</span>').join('');$('bonusstatus').textContent=bonusNext?'BONUS NEXT':bonusActive?(bonusStage>1?'SUPER STAGE':'BONUS GAME'):(bonusLines()?'BONUS READY':'COLLECTING');$('bonusinfo').textContent='TRIGGER '+bonusMarks.size+' / 25　LINES '+bonusLines()}
 function update(){ $('credits').textContent=credits.toLocaleString();$('bet').textContent=bet;$('round').textContent=String(round).padStart(2,'0');$('phase').textContent=({bet:'BET TIME',prepare:'BET CLOSE',rotate:'ZONE ROTATION',draw:'BALL DRAW',payout:'PAYOUT'})[phase];$('start').textContent=phase==='prepare'?'LOCK BET & DRAW':phase==='rotate'?'START 4TH BALL':'▶ START GAME';$('start').disabled=!['bet','prepare','rotate'].includes(phase)||(phase==='bet'&&credits<bet);$('betminus').disabled=phase!=='bet'||bet<=10;$('betplus').disabled=phase!=='bet'||bet>=Math.min(500,credits);$('addbet').disabled=phase!=='prepare'||credits<1||ride;$('add100').disabled=phase!=='prepare'||credits<10||ride;document.querySelectorAll('.zonebtn').forEach(b=>b.disabled=!['draw','rotate'].includes(phase)||(phase==='draw'&&draws.length>=3))}
 function lineWins(){let w=runs(mainCard,marks);const scanDiag=(ids)=>{let run=[];for(let i of ids){if(marks.has(mainCard[i]))run.push(i);else{if(run.length>=3)w.push({positions:run.slice(),len:run.length,kind:'super'});run=[]}}if(run.length>=3)w.push({positions:run.slice(),len:run.length,kind:'super'})};scanDiag([0,6,12,18,24]);scanDiag([4,8,12,16,20]);if(features.includes('SLASH BINGO')||features.includes('FULL SLASH BINGO')){[[1,7,13,19],[5,11,17,23],[3,7,11,15],[9,13,17,21]].forEach(p=>{if(p.every(i=>marks.has(mainCard[i])))w.push({positions:p,len:4,kind:'slash'})});if(features.includes('FULL SLASH BINGO'))[[2,6,10],[6,10,14],[10,14,18],[14,18,22],[1,5,9],[5,9,13],[11,15,19],[15,19,23]].forEach(p=>{if(p.every(i=>marks.has(mainCard[i])))w.push({positions:p,len:3,kind:'slash'})})}
@@ -379,7 +502,7 @@ if(slot===5&&bonusActive){if(color==='RED'&&n%5===0)colorReward(3);else colorSta
 let after=lineWins().map(x=>x.positions.join(',')).join('|'),old=new Set(before.split('|').filter(Boolean)),trigger=after.split('|').filter(Boolean).some(x=>!old.has(x));if(slot>=3&&trigger)bonusMarks.add(n);return trigger}
 function colorFor(slot){return slot<3?'GREEN':slot===3?(Math.random()<.5?'YELLOW':'GREEN'):(Math.random()<.5?'RED':'GREEN')}
 function pick(){let used=new Set(draws.map(x=>x.n)),n;do{let q=Math.random();n=q<.28?rand(10)+1:q<.64?rand(10)+11:rand(5)+21}while(used.has(n));return n}
-function animate(n,color){let b=$('ball'),ring=n<=10?0:n<=20?1:2,count=ring===2?5:10,i=ring===0?n-1:ring===1?n-11:n-21,a=i/count*Math.PI*2-Math.PI/2,r=ring===0?88:ring===1?61:34;b.className='ball '+(color==='YELLOW'?'yellow':color==='RED'?'red':'');b.style.setProperty('--dx',Math.cos(a)*r+'px');b.style.setProperty('--dy',Math.sin(a)*r+'px');b.style.setProperty('--dx1',Math.cos(a)*r*.5+'px');b.style.setProperty('--dy1',Math.sin(a)*r*.5+'px');void b.offsetWidth;b.classList.add('fly')}
+function animate(n,color){let b=$('ball'),g=pocketGeo(n);b.className='ball '+(color==='YELLOW'?'yellow':color==='RED'?'red':'');b.style.setProperty('--dx',Math.cos(g.a)*g.r+'px');b.style.setProperty('--dy',Math.sin(g.a)*g.r+'px');b.style.setProperty('--dx1',Math.cos(g.a)*g.r*.5+'px');b.style.setProperty('--dy1',Math.sin(g.a)*g.r*.5+'px');void b.offsetWidth;b.classList.add('fly')}
 function draw(){if(phase!=='draw')return;let slot=draws.length,color=colorFor(slot),n=pick();$('ballphase').textContent=color;$('drawresult').textContent='BALL '+(slot+1)+' / 5';$('ballcount').textContent='BALL '+(slot+1)+' / 5　RETURN '+returnCount;animate(n,color);beep(color==='RED'?330:color==='YELLOW'?580:470);ballTimer=setTimeout(()=>{if(Math.random()<.12){returnCount++;$('drawresult').textContent='RETURN! RE-THROW';say('RETURN！色と番号を再抽選');beep(180);ballTimer=setTimeout(draw,600);return}let trig=apply(n,color);draws.push({n,color});$('drawlog').children[slot].textContent=n;$('drawlog').children[slot].className=color[0].toLowerCase();renderCards();$('featuremsg').textContent=color+' BALL → '+n+(trig?' / BONUS TRIGGER':'');say(color+' BALL '+n+' IN！'+(trig?' MAIN BINGO TRIGGER':''));
 if(slot===2){phase='rotate';rotationSeconds=10;update();$('drawresult').textContent='ZONE ROTATION 10s';rotationTimer=setInterval(()=>{rotationSeconds--;$('drawresult').textContent='ZONE ROTATION '+rotationSeconds+'s';if(rotationSeconds<=0)lockFourth()},1000);return}
 if(slot===4){ballTimer=setTimeout(finish,800);return}ballTimer=setTimeout(draw,800)},1000)}
