@@ -220,6 +220,119 @@ footer{margin-top:7px}
  .bottom .payout{font-size:5px}
  footer{display:none}
 }
+
+/* Refined portrait layout: use the available viewport instead of shrinking the whole cabinet. */
+@media (max-width: 760px) and (orientation: portrait) {
+  html, body { width:100%; height:100%; min-height:0; overflow:hidden; }
+  body { overscroll-behavior:none; }
+  .machine {
+    box-sizing:border-box; width:100%; max-width:none;
+    height:100vh; height:100dvh; min-height:0;
+    padding: max(4px, env(safe-area-inset-top)) 6px max(4px, env(safe-area-inset-bottom));
+    display:grid; grid-template-rows:auto auto minmax(0,1fr) auto auto;
+    gap:5px; overflow:hidden;
+  }
+  .marquee { padding:5px 8px 4px; border-width:2px; border-radius:9px; }
+  .marquee:before,.marquee:after { display:none; }
+  .title { font-size:clamp(19px,5.5vw,25px); line-height:1.05; letter-spacing:2px; }
+  .subtitle { margin-top:1px; font-size:7px; letter-spacing:2px; }
+  .statusbar { min-width:0; margin:0; gap:5px; }
+  .credits { min-width:0; gap:4px; }
+  .medalbox { min-width:0; padding:4px 7px; border-radius:6px; }
+  .medalbox small { font-size:7px; letter-spacing:.3px; }
+  .medalbox strong { font-size:15px; line-height:1.1; }
+  .creditadd { width:34px; height:28px; }
+  .roundinfo { font-size:8px; line-height:1.35; white-space:nowrap; }
+  .stage {
+    min-height:0; min-width:0; height:100%;
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+    gap:5px; align-items:stretch;
+  }
+  .stage>.cabinet { min-width:0; min-height:0; padding:6px; border-width:1px; border-radius:9px; }
+  .sectionhead { margin-bottom:5px; gap:3px; }
+  .sectionhead b { font-size:clamp(7px,1.9vw,9px); letter-spacing:.3px; }
+  .tag { padding:2px 4px; font-size:6px; }
+  .stage>section.cabinet { display:flex; flex-direction:column; }
+  .cardwrap { padding:5px; min-width:0; }
+  .numbers { gap:3px; }
+  .spot { font-size:clamp(16px,4.8vw,23px); border-width:1px; border-radius:5px; }
+  .boardtools { gap:3px; margin-top:5px; }
+  .zonebtn { min-width:0; padding:4px 1px; font-size:8px; border-radius:5px; }
+  .zonebtn span { display:block; margin-top:1px; font-size:6px; }
+  .controls { gap:4px; margin-top:5px; }
+  .controlbox { min-width:0; padding:4px; border-radius:6px; }
+  .controlbox small { font-size:6px; letter-spacing:0; }
+  .betrow { gap:3px; margin-top:2px; }
+  .betrow strong { font-size:14px; }
+  .mini { width:25px; height:24px; font-size:13px; }
+  .start { padding:7px 3px; font-size:10px; letter-spacing:.7px; }
+  .message { min-height:0; margin-top:4px; font-size:8px; line-height:1.3; }
+  .rightcol {
+    min-width:0; min-height:0; height:100%;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) auto; gap:5px;
+  }
+  .rightcol>.cabinet { min-width:0; min-height:0; padding:5px; border-width:1px; border-radius:9px; }
+  .drawpanel { display:flex; flex-direction:column; justify-content:flex-start; }
+  .drawpanel:before { inset:22px 3% 4px; }
+  .wheel { width:min(35vw,150px); max-width:100%; flex:0 1 auto; margin:3px auto 2px; border-width:5px; }
+  .pocket { font-size:7px; }
+  .hub { font-size:9px; }
+  .drawresult { min-height:12px; font-size:clamp(8px,2vw,10px); }
+  .ballcount { margin-top:1px; font-size:7px; }
+  .drawlog { gap:3px; margin-top:3px; }
+  .drawlog i { width:clamp(15px,4.4vw,19px); height:clamp(15px,4.4vw,19px); font-size:7px; }
+  .features { gap:3px; align-content:start; }
+  .feature { min-width:0; padding:4px 3px; border-radius:4px; font-size:clamp(6px,1.7vw,8px); }
+  .feature em { font-size:6px; }
+  .rightcol .message { font-size:7px; }
+  .bottom { min-width:0; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin:0; }
+  .bottom .cabinet { min-width:0; padding:5px; border-width:1px; border-radius:7px; }
+  .bottom .sectionhead { margin-bottom:3px; gap:2px; }
+  .bottom .sectionhead b { font-size:clamp(6px,1.7vw,8px); letter-spacing:0; white-space:nowrap; }
+  .bottom .tag { font-size:5px; padding:1px 3px; white-space:nowrap; }
+  .bonusgrid { gap:2px; }
+  .bottom .bonusgrid span { min-width:0; font-size:7px; border-radius:2px; }
+  .bottom .payout { font-size:clamp(5px,1.5vw,7px); line-height:1.3; overflow-wrap:anywhere; }
+  .bottom .payout strong { font-size:10px; }
+  .bottom .ridebtn { margin-top:3px; padding:4px 1px; font-size:6px; line-height:1.2; }
+  .history { gap:1px; }
+  .historyrow { grid-template-columns:minmax(0,1fr) auto; gap:2px; padding:2px 0; font-size:6px; }
+  .historyrow span { display:none; }
+  .historyrow strong { font-size:6px; }
+  footer { margin:0; font-size:6px; line-height:1; letter-spacing:.5px; }
+}
+@media (max-width: 760px) and (orientation: portrait) and (max-height: 740px) {
+  .machine { gap:3px; padding-top:3px; padding-bottom:3px; }
+  .marquee { padding:3px 7px 2px; }
+  .title { font-size:18px; }
+  .stage { gap:4px; }
+  .stage>.cabinet,.rightcol>.cabinet { padding:4px; }
+  .cardwrap { padding:4px; }
+  .numbers { gap:2px; }
+  .spot { font-size:clamp(14px,4.2vw,20px); }
+  .boardtools,.controls { margin-top:3px; gap:3px; }
+  .zonebtn { padding:3px 1px; }
+  .wheel { width:min(30vw,125px); }
+  .bottom .cabinet { padding:3px; }
+  .bottom .payout { line-height:1.2; }
+}
+@media (max-width: 760px) and (orientation: portrait) and (max-height: 620px) {
+  .marquee { display:none; }
+  .machine { grid-template-rows:auto minmax(0,1fr) auto auto; }
+  .wheel { width:min(26vw,105px); }
+  footer { display:none; }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  .machine { padding-left:3px; padding-right:3px; gap:3px; }
+  .stage { grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); gap:3px; }
+  .stage>.cabinet,.rightcol>.cabinet { padding:3px; }
+  .sectionhead b { font-size:6px; }
+  .tag { font-size:5px; }
+  .spot { font-size:14px; }
+  .bottom .sectionhead b { font-size:6px; }
+}
+
 </style></head>
 <body><main class="machine">
 <header class="marquee"><div class="title">BINGO <span>GALAXY</span></div><div class="subtitle">COSMIC MEDAL CHALLENGE</div></header>
