@@ -15,7 +15,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;bac
 .ball{position:absolute;z-index:5;width:19px;height:19px;border-radius:50%;left:calc(50% - 9px);top:calc(50% - 9px);background:radial-gradient(circle at 30% 25%,#fff,#65efad 42%,#087c58);box-shadow:0 0 12px #4dffb7;opacity:0}.ball.yellow{background:radial-gradient(circle at 30% 25%,#fff,#ffe76a 45%,#c27a12);box-shadow:0 0 14px #ffdc50}.ball.red{background:radial-gradient(circle at 30% 25%,#fff,#ff6477 45%,#a10c3b);box-shadow:0 0 14px #ff466a}.ball.fly{opacity:1;animation:fly .95s cubic-bezier(.2,.7,.25,1) forwards}@keyframes fly{0%{transform:translate(0,0) scale(.5)}35%{transform:translate(var(--dx1),var(--dy1)) scale(1.35)}100%{transform:translate(var(--dx),var(--dy)) scale(.9)}}
 .drawresult{font:700 12px Orbitron;color:var(--gold);min-height:18px}.ballcount{font-size:10px;color:#9bb4d8;margin-top:4px}
 .drawlog{display:flex;justify-content:center;gap:7px;margin-top:8px}.drawlog i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#243a5c;border:1px solid #617c9f;font:700 10px Orbitron;color:#fff;font-style:normal}.drawlog i.g{background:#08734d;border-color:#6affbb}.drawlog i.y{background:#9b7015;border-color:#ffe06b}.drawlog i.r{background:#9c2440;border-color:#ff8195}
-.features{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.feature{padding:7px 8px;border-radius:7px;border:1px solid #354d70;background:#0b1830;color:#8298b8;font:700 9px Orbitron;display:flex;justify-content:space-between;align-items:center}.feature.on{border-color:#f5c95d;color:#ffe28b;background:linear-gradient(90deg,#5a3c16,#17223c);box-shadow:0 0 9px #ffcf5030}.feature.dead{border-color:#713b52;color:#ff8ba1;background:#291729}.feature em{font-style:normal;font-size:9px}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.feature{padding:7px 8px;border-radius:7px;border:1px solid #354d70;background:#0b1830;color:#8298b8;font:700 9px Orbitron;display:flex;justify-content:space-between;align-items:center}.feature.on{border-color:#f5c95d;color:#ffe28b;background:linear-gradient(90deg,#5a3c16,#17223c);box-shadow:0 0 9px #ffcf5030}.feature em{font-style:normal;font-size:9px}
 .message{margin-top:9px;min-height:30px;color:#b8d2f3;font-size:11px;line-height:1.5;text-align:center}
 .bottom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:13px}.bottom .cabinet{padding:11px}.bonusgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.bonusgrid span{aspect-ratio:1;display:grid;place-items:center;border:1px solid #536b8c;background:#1b3151;border-radius:5px;color:#a8bddb;font:700 11px Orbitron}.bonusgrid span.hit{background:linear-gradient(#6eeaff,#1879b2);color:#00182c;border-color:#b3f5ff}.payout{font-size:10px;color:#a9bfdd;line-height:1.7}.history{display:grid;gap:6px}.historyrow{display:grid;grid-template-columns:65px 1fr auto;gap:5px;align-items:center;border-bottom:1px solid #334b70;padding:5px 0;font-size:9px;color:#b6c9e6}.historyrow b{color:#f5d68b}.historyrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.historyrow strong{font:700 10px Orbitron;color:#6df0c2}.payout strong{color:var(--gold);font:700 14px Orbitron}.ridebtn{margin-top:7px;width:100%;border:1px solid #e4bd65;background:linear-gradient(#694d24,#302216);color:#ffe4a2;border-radius:8px;padding:8px;font-weight:900;cursor:pointer}.ridebtn:disabled{opacity:.35}
 .overlay{position:fixed;inset:0;z-index:20;background:#020713dd;display:none;place-items:center;padding:18px}.overlay.show{display:grid}.modal{max-width:420px;width:100%;border:2px solid #e8c46c;border-radius:18px;background:linear-gradient(145deg,#1d345a,#09152d);box-shadow:0 0 50px #ffbc4d44;padding:24px;text-align:center}.modal h2{font:800 24px Orbitron;color:#ffe49a}.modal p{color:#c2d2eb;font-size:13px;line-height:1.7}.modal button{border:0;border-radius:8px;background:linear-gradient(#ffe28a,#e99b34);padding:11px 22px;font-weight:900;color:#382006;cursor:pointer}
@@ -336,6 +336,7 @@ footer{margin-top:7px}
 
 /* ===== Portrait phone layout v2: full-viewport cabinet, no dead space ===== */
 .mainpanel{display:contents}
+.feature.dead{opacity:.45;text-decoration:line-through}
 button.creditadd{width:48px;height:34px;padding:0}
 @media (max-width:760px) and (orientation:portrait){
  html,body{width:100%;height:100%;min-height:0;overflow:hidden}
@@ -460,7 +461,7 @@ button.creditadd{width:48px;height:34px;padding:0}
 <div class="statusbar"><div class="credits"><div class="medalbox"><small>MEDAL CREDIT</small><strong id="credits">500</strong></div><div class="medalbox"><small>LAST WIN</small><strong id="lastwin">0</strong></div><button class="mini creditadd" id="creditadd" title="練習用メダルを100枚追加">+100</button></div><div class="roundinfo">ROUND <b id="round">00</b><br><span id="phase">BET TIME</span></div></div>
 <div class="stage">
 <section class="cabinet"><div class="mainpanel"><div class="sectionhead"><b>MAIN BINGO CARD</b><span class="tag" id="cardtag">YOUR CARD</span></div><div class="cardwrap"><div class="numbers" id="maincard"></div></div><div class="boardtools"><button class="zonebtn" data-zone="0">A <span>左上ZONE</span></button><button class="zonebtn" data-zone="1">B <span>右上ZONE</span></button><button class="zonebtn" data-zone="2">C <span>左下ZONE</span></button><button class="zonebtn" data-zone="3">D <span>右下ZONE</span></button></div></div>
-<div class="controls"><div class="controlbox"><small>BET MEDALS (MIN 10)</small><div class="betrow"><button class="mini" id="betminus">−</button><strong id="bet">10</strong><button class="mini" id="betplus">＋</button></div></div><div class="controlbox"><small>GAME CONTROL</small><div class="betrow"><button class="mini" id="addbet" title="追加BET">+1</button><button class="mini" id="add100">+10</button><button class="mini" id="sound">♫</button><button class="mini" id="help">?</button></div></div><button class="start" id="start">▶ START GAME</button></div><div class="message" id="message">BETを決めて START GAME！ まずは緑のボール3球から。</div></section>
+<div class="controls"><div class="controlbox"><small>BET MEDALS (ENTRY 10)</small><div class="betrow"><strong id="bet">0</strong></div><small id="oddsdisp">ODDS 10</small></div><div class="controlbox"><small>BET / GAME</small><div class="betrow"><button class="mini" id="addbet" title="1枚BET">+1</button><button class="mini" id="add100" title="10枚BET">+10</button><button class="mini" id="sound">♫</button><button class="mini" id="help">?</button></div></div><button class="start" id="start">LOCK BET &amp; DRAW</button></div><div class="message" id="message">+10でエントリー。BETするたびオッズとFEATUREが抽選！</div></section>
 <aside class="rightcol"><section class="cabinet drawpanel"><div class="sectionhead"><b>COSMIC BALL LOTTERY</b><span class="tag" id="ballphase">READY</span></div><div class="wheel" id="wheel"><div class="hub">BG</div><div class="pocket">1</div><div class="pocket">2</div><div class="pocket">3</div><div class="pocket">4</div><div class="pocket">5</div><div class="pocket">6</div><div class="pocket">7</div><div class="pocket">8</div><div class="ball" id="ball"></div></div><div class="drawresult" id="drawresult">READY FOR LAUNCH</div><div class="ballcount" id="ballcount">BALL 0 / 5</div><div class="drawlog" id="drawlog"><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></div></section>
 <section class="cabinet featurepanel"><div class="sectionhead"><b>FEATURE SYSTEM</b><span class="tag">ACTIVE LIGHTS</span></div><div class="features" id="features"></div><div class="message" id="featuremsg">点灯したフィーチャーがゲーム中に発動！</div></section></aside>
 </div>
@@ -470,75 +471,341 @@ button.creditadd{width:48px;height:34px;padding:0}
 <script>
 (()=>{
 'use strict';
-const $=id=>document.getElementById(id),rand=n=>Math.floor(Math.random()*n),shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-let credits=500,bet=10,round=0,mainCard=[],bonusCard=[],draws=[],marks=new Set(),bonusMarks=new Set(),rotatingCells=new Set(),phase='bet',sound=true,odds=10,oddsUp=1,roulette='',features=[],ride=false,rideBet=0,preRideBet=10,rideOdds=1.5,rideAvailable=false,rideWin=0,bonusNext=false,bonusActive=false,bonusSuper=false,bonusStage=0,bonusQueue=0,bonusChain=0,colorStage=0,colorBet=10,colorWin=0,noRideNext=false,returnCount=0,rotationTimer=null,rotationSeconds=0,ballTimer=null,history=[];
+const $=id=>document.getElementById(id),rand=n=>Math.floor(Math.random()*n),
+shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ===== 調整パラメータ（実機非公開のため推定値） ===== */
+const P={returnRate:.12,yellowRate:.5,redRate:.5,ring:[.28,.36,.36],
+ oddsUpChance:.30,featureChance:.08,whiteChance:.002,rouletteChance:.07};
+const LINES=[];
+for(let r=0;r<5;r++)LINES.push([0,1,2,3,4].map(c=>r*5+c));
+for(let c=0;c<5;c++)LINES.push([0,1,2,3,4].map(r=>r*5+c));
+LINES.push([0,6,12,18,24],[4,8,12,16,20]);
+const SLASH4=[[1,7,13,19],[5,11,17,23],[3,7,11,15],[9,13,17,21]];
+const SLASH3=[[2,8,14],[10,16,22],[2,6,10],[14,18,22]];
 const featureNames=['4-DIAMOND','5-SPOTS','SLASH BINGO','FULL SLASH BINGO','4 CORNER','HI-RATE 4 CORNER','BONUS FREE','BONUS CENTER','SUPER LINE','HYPER LINE','ODDS UP','SUPER ODDS UP','W-NUMBERS','T-NUMBERS','RED SIDE','RED LENGTH','RED CROSS','RED X'];
-const groups={move:['4-DIAMOND','5-SPOTS'],slash:['SLASH BINGO','FULL SLASH BINGO'],corner:['4 CORNER','HI-RATE 4 CORNER'],green:['BONUS FREE','BONUS CENTER','SUPER LINE','HYPER LINE'],yellow:['ODDS UP','SUPER ODDS UP','W-NUMBERS','T-NUMBERS'],red:['RED SIDE','RED LENGTH','RED CROSS','RED X']};
-const upgrades=[['BONUS FREE','BONUS CENTER'],['SUPER LINE','HYPER LINE'],['ODDS UP','SUPER ODDS UP'],['W-NUMBERS','T-NUMBERS'],['RED SIDE','RED CROSS'],['RED LENGTH','RED X'],['4 CORNER','HI-RATE 4 CORNER'],['SLASH BINGO','FULL SLASH BINGO']];
-const GAME_CONFIG={entryBet:10,entryOdds:20,maxBet:500,maxOdds:300,ringWeights:[.28,.36,.36],returnRate:.12,yellowRate:.5,redRate:.5,rouletteChanceRate:.07,rouletteTierRate:.5,rideBetCap:1000,colorBonusMultipliers:[2,6,16],colorBonusCap:9999,betRoll:{odds:.48,feature:.20,upgrade:.18,none:.14},tradeoff:{oddsByFeature:.10,oddsByProgress:.08,featureByProgress:.20},oddsStep:[10,20,30],superLineCount:2};
-const FEATURE_STARTERS={move:['4-DIAMOND','5-SPOTS'],slash:['SLASH BINGO'],corner:['4 CORNER'],green:['BONUS FREE','SUPER LINE'],yellow:['ODDS UP','W-NUMBERS'],red:['RED SIDE','RED LENGTH']};
-let superLines=[],extraSuperLines=[];
+const groups={move:['4-DIAMOND','5-SPOTS'],slash:['SLASH BINGO','FULL SLASH BINGO'],corner:['4 CORNER','HI-RATE 4 CORNER'],
+ green:['BONUS FREE','BONUS CENTER','SUPER LINE','HYPER LINE'],yellow:['ODDS UP','SUPER ODDS UP','W-NUMBERS','T-NUMBERS'],
+ red:['RED SIDE','RED LENGTH','RED CROSS','RED X']};
+const series={green:[['BONUS FREE','BONUS CENTER'],['SUPER LINE','HYPER LINE']],
+ yellow:[['ODDS UP','SUPER ODDS UP'],['W-NUMBERS','T-NUMBERS']],
+ red:[['RED SIDE','RED CROSS'],['RED LENGTH','RED X']]};
+let credits=500,round=0,phase='bet',mode='normal',sound=true;
+let mainCard=[],bonusCard=[],draws=[],marks=new Set(),bonusMarks=new Set(),bonusLinesCounted=0;
+let bet=0,odds=10,whiteMult=0,oddsUp=1,roulette='',features=[],deadFeatures=new Set(),superLines=[];
+let bonusQueue=0,bonusChain=0,bonusStage=0,colorStage=0,colorBet=0,colorWin=0,resetBonusCard=false;
+let rideBet=0,rideOdds=1.5,rideAvailable=false,rideWin=0,noRideNext=false,rideBlocked=false;
+let returnCount=0,rotationTimer=null,rotationSeconds=0,ballTimer=null,history=[],rotatingCells=new Set();
 function beep(f=440,d=.12){if(!sound)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;g.gain.setValueAtTime(.04,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.start();o.stop(c.currentTime+d)}catch(e){}}
-function say(t){$('message').textContent=t}function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),1700)}
+function say(t){$('message').textContent=t}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),1700)}
 function card(){return shuffle(Array.from({length:25},(_,i)=>i+1))}
-function runs(board,set){let out=[];const scan=(ids,kind)=>{let r=[];for(let i of ids){if(set.has(board[i]))r.push(i);else{if(r.length>=3)out.push({positions:r.slice(),len:r.length,kind});r=[]}}if(r.length>=3)out.push({positions:r.slice(),len:r.length,kind})};for(let r=0;r<5;r++)scan(Array.from({length:5},(_,c)=>r*5+c),'row');for(let c=0;c<5;c++)scan(Array.from({length:5},(_,r)=>r*5+c),'column');return out}
-function bonusLines(){let n=0;for(let r=0;r<5;r++)if(Array.from({length:5},(_,c)=>bonusCard[r*5+c]).every(x=>bonusMarks.has(x)))n++;for(let c=0;c<5;c++)if(Array.from({length:5},(_,r)=>bonusCard[r*5+c]).every(x=>bonusMarks.has(x)))n++;if([0,6,12,18,24].every(i=>bonusMarks.has(bonusCard[i])))n++;if([4,8,12,16,20].every(i=>bonusMarks.has(bonusCard[i])))n++;return n}
-function chooseSuperLines(){let ids=shuffle(Array.from({length:12},(_,i)=>i));superLines=ids.slice(0,GAME_CONFIG.superLineCount);syncFeatureLines()}
-function syncFeatureLines(){let needs=features.includes('SUPER LINE')||features.includes('HYPER LINE');if(!needs){extraSuperLines=[];return}if(extraSuperLines.length!==2){let pool=Array.from({length:12},(_,i)=>i).filter(i=>!superLines.includes(i));extraSuperLines=shuffle(pool).slice(0,2)}}
-function featureGroupInUse(g){return features.some(x=>groups[g].includes(x))}
-function acquireFeature(){let free=Object.keys(FEATURE_STARTERS).filter(g=>!featureGroupInUse(g));if(!free.length)return '';let g=free[rand(free.length)],v=FEATURE_STARTERS[g][rand(FEATURE_STARTERS[g].length)];features.push(v);return v+' GET'}
-function upgrade(){let p=upgrades.filter(x=>features.includes(x[0]));if(!p.length)return acquireFeature();let x=p[rand(p.length)];features[features.indexOf(x[0])]=x[1];return x[0]+' → '+x[1]}
-function rollBetResult(){let c=GAME_CONFIG.betRoll,t=GAME_CONFIG.tradeoff,free=Object.keys(FEATURE_STARTERS).filter(g=>!featureGroupInUse(g)).length,room=free/Object.keys(FEATURE_STARTERS).length,progress=odds/GAME_CONFIG.maxOdds;let oddsP=Math.max(.2,Math.min(.65,c.odds+(1-room)*t.oddsByFeature-progress*t.oddsByProgress)),featureP=c.feature*room*(1-progress*t.featureByProgress),upgradeP=c.upgrade,total=oddsP+featureP+upgradeP;if(total>1-c.none){let k=(1-c.none)/total;oddsP*=k;featureP*=k;upgradeP*=k}let q=Math.random(),msg='';if(q<oddsP){let step=GAME_CONFIG.oddsStep[rand(GAME_CONFIG.oddsStep.length)],before=odds;odds=Math.min(GAME_CONFIG.maxOdds,odds+step);msg=odds>before?'ODDS UP +'+(odds-before):'ODDS MAX'}else if(q<oddsP+featureP){msg=acquireFeature()||'NO NEW FEATURE'}else if(q<oddsP+featureP+upgradeP){msg=upgrade()||'NO FEATURE UPGRADE'}else msg='NO CHANGE';syncFeatureLines();return msg}
-function featureState(n){if(!features.includes(n))return '○';let dead=false;if(['BONUS FREE','BONUS CENTER','SUPER LINE','HYPER LINE'].includes(n)&&draws.length>=3)dead=draws.slice(0,3).some(x=>x.n%5===0);if(['ODDS UP','SUPER ODDS UP','W-NUMBERS','T-NUMBERS'].includes(n)&&draws.length>=4)dead=draws[3].color!=='YELLOW'||draws[3].n%5!==0;if(['RED SIDE','RED LENGTH','RED CROSS','RED X'].includes(n)&&draws.length>=5)dead=draws[4].color!=='RED'||draws[4].n%5!==0;if(['4-DIAMOND','5-SPOTS'].includes(n)&&draws.length>=4)dead=true;if(phase==='payout'&&(n==='4 CORNER'||n==='HI-RATE 4 CORNER'))dead=![0,4,20,24].every(i=>marks.has(mainCard[i]));if(phase==='payout'&&(n==='SLASH BINGO'||n==='FULL SLASH BINGO'))dead=!lineWins().some(x=>x.kind==='slash4'||x.kind==='slash3');return dead?'×':'●'}function reachNumbers(){if(!['prepare','rotate','draw'].includes(phase))return [];let defs=baseLineDefs();if(features.includes('SLASH BINGO')||features.includes('FULL SLASH BINGO'))defs.push([1,7,13,19],[5,11,17,23],[3,7,11,15],[9,13,17,21]);if(features.includes('FULL SLASH BINGO'))defs.push([2,6,10],[6,10,14],[10,14,18],[14,18,22],[1,5,9],[5,9,13],[11,15,19],[15,19,23]);let out=new Set();defs.forEach(ids=>{for(let i=0;i<=ids.length-3;i++){let win=ids.slice(i,i+3),hit=win.filter(p=>marks.has(mainCard[p]));if(hit.length===2){let miss=win.find(p=>!marks.has(mainCard[p]));out.add(mainCard[miss])}}});return [...out].sort((a,b)=>a-b)}function oddsBand(){return odds<=60?'BLUE':odds<=120?'GREEN':odds<=180?'YELLOW':odds<=240?'RED':'PURPLE'}function renderFeatures(){$('features').innerHTML=featureNames.map(n=>{let state=featureState(n);return '<div class="feature '+(state==='●'?'on':state==='×'?'dead':'')+'"><span>'+n+'</span><em>'+state+'</em></div>'}).join('');let reaches=reachNumbers(),reachText=reaches.length?reaches.slice(0,6).join(', ')+(reaches.length>6?' +'+(reaches.length-6):''):'—';$('featuremsg').textContent=(roulette?'ROULETTE '+roulette+' / ':'')+'ODDS '+odds+' ['+oddsBand()+'] · REACH '+reachText;let lamp=document.querySelector('.featurepanel .tag');if(lamp){lamp.textContent='ODDS '+oddsBand();let colors={BLUE:'#78baff',GREEN:'#65efb1',YELLOW:'#ffe28b',RED:'#ff8093',PURPLE:'#c5a2ff'};lamp.style.color=colors[oddsBand()];lamp.style.borderColor=colors[oddsBand()]}}
-function pocketGeo(n){let w=$('wheel'),size=w.clientWidth||210,ring=n<=10?0:n<=20?1:2,count=ring===2?5:10,i=ring===0?n-1:ring===1?n-11:n-21,a=i/count*Math.PI*2-Math.PI/2,r=size*(ring===0?.415:ring===1?.29:.16),p=Math.max(13,Math.round(size*(ring===2?.095:.105)));return{a:a,r:r,s:p}}
-function renderWheel(){let w=$('wheel');w.querySelectorAll('.pocket').forEach(x=>x.remove());for(let n=1;n<=25;n++){let g=pocketGeo(n),p=document.createElement('div');p.className='pocket';p.textContent=n;p.style.cssText='width:'+g.s+'px;height:'+g.s+'px;left:calc(50% - '+g.s/2+'px);top:calc(50% - '+g.s/2+'px);font-size:'+Math.max(6,g.s*.44)+'px;transform:translate('+Math.cos(g.a)*g.r+'px,'+Math.sin(g.a)*g.r+'px)';w.appendChild(p)}}
+function oddsColorName(){return whiteMult?'WHITE':odds>=250?'PURPLE':odds>=190?'RED':odds>=130?'YELLOW':odds>=70?'GREEN':'BLUE'}
+function baseOdds(){return whiteMult?bet*whiteMult:odds}
+function pickSuperLines(n,mult,exclude){let pool=LINES.filter(l=>!exclude.some(s=>s.ids===l));return shuffle(pool).slice(0,n).map(ids=>({ids,mult}))}
+function addSuperLineFeature(hyper){
+ if(hyper){if(superLines.length<4)superLines=superLines.concat(pickSuperLines(4-superLines.length,3,superLines));
+  superLines.forEach(s=>s.mult=3)}
+ else if(superLines.length<4)superLines=superLines.concat(pickSuperLines(2,2,superLines));
+}
+function gainFeature(name){
+ features.push(name);
+ if(name==='SUPER LINE')addSuperLineFeature(false);
+ if(name==='HYPER LINE')addSuperLineFeature(true);
+ return name+' GET';
+}
+function featureEvent(){
+ for(let g of shuffle(Object.keys(groups))){
+  if(g==='move'){if(!features.some(x=>groups.move.includes(x)))return gainFeature(groups.move[rand(2)]);continue}
+  if(g==='slash'||g==='corner'){let[lo,hi]=groups[g];
+   if(!features.includes(lo)&&!features.includes(hi))return gainFeature(lo);
+   if(features.includes(lo)){features[features.indexOf(lo)]=hi;return lo+' → '+hi}
+   continue}
+  let cur=series[g].find(([lo,hi])=>features.includes(lo)||features.includes(hi));
+  if(!cur)return gainFeature(series[g][rand(2)][0]);
+  if(features.includes(cur[0])){features[features.indexOf(cur[0])]=cur[1];
+   if(cur[1]==='HYPER LINE')addSuperLineFeature(true);
+   return cur[0]+' → '+cur[1]}
+ }
+ odds=Math.min(300,odds+10);return 'ODDS UP';
+}
+function lotteryPerMedal(){
+ let r=Math.random();
+ if(!whiteMult&&bet>=50&&r<P.whiteChance){whiteMult=[2,2,2,6,6,16][rand(6)];return 'WHITE ODDS BET×'+whiteMult+'！'}
+ if(r<P.oddsUpChance){if(whiteMult||odds>=300)return featureEvent();odds+=10;return ''}
+ if(r<P.oddsUpChance+P.featureChance)return featureEvent();
+ return '';
+}
+function betMedals(n){
+ if(phase!=='bet'||mode==='ride')return;
+ if(mode==='normal'&&bet<10&&n<10)return say('まず+10でエントリー！');
+ let msg='';
+ for(let i=0;i<n;i++){if(credits<1)break;credits--;
+  if(mode==='bonus'){colorBet++}
+  else{bet++;let m=lotteryPerMedal();if(m)msg=m}}
+ renderFeatures();renderCards();update();
+ say(mode==='bonus'?('COLOR BONUS BET '+colorBet+' / ODDS '+odds)
+   :('BET '+bet+' / '+(whiteMult?'WHITE ODDS BET×'+whiteMult:'ODDS '+odds)+(msg?' / '+msg:'')));
+ beep(520,.06);
+}
+function setupGame(){
+ if(resetBonusCard){bonusCard=card();bonusMarks.clear();bonusLinesCounted=0;resetBonusCard=false}
+ mode=bonusQueue>0?'bonus':'normal';
+ rideBlocked=noRideNext;noRideNext=false;
+ round++;draws=[];marks.clear();returnCount=0;oddsUp=1;roulette='';deadFeatures.clear();
+ mainCard=card();bet=0;whiteMult=0;superLines=pickSuperLines(2,2,[]);
+ if(mode==='bonus'){
+  bonusChain++;bonusQueue--;bonusStage=bonusChain>=2?2:1;
+  let up=bonusStage>1;
+  features=[up?'5-SPOTS':'4-DIAMOND',up?'FULL SLASH BINGO':'SLASH BINGO',up?'HI-RATE 4 CORNER':'4 CORNER',
+   up?(Math.random()<.5?'BONUS CENTER':'HYPER LINE'):(Math.random()<.5?'BONUS FREE':'SUPER LINE'),
+   up?(Math.random()<.5?'SUPER ODDS UP':'T-NUMBERS'):(Math.random()<.5?'ODDS UP':'W-NUMBERS'),
+   up?(Math.random()<.5?'RED CROSS':'RED X'):(Math.random()<.5?'RED SIDE':'RED LENGTH')];
+  if(features.includes('SUPER LINE'))addSuperLineFeature(false);
+  if(features.includes('HYPER LINE'))addSuperLineFeature(true);
+  odds=(3+rand(28))*10;colorStage=0;colorBet=0;colorWin=0;
+  say((up?'SUPER STAGE！':'BONUS GAME！')+'BET不要。+1/+10はCOLOR BONUS強化。ODDS '+odds+'（'+oddsColorName()+'）');
+ }else{
+  bonusChain=0;features=[];odds=10;
+  say(rideAvailable&&!rideBlocked?'RIDE GAMEに挑戦できる！または+10で通常エントリー。':'+10でエントリー。BETするたびオッズとFEATUREが抽選！');
+ }
+ phase='bet';renderFeatures();renderCards();update();
+ $('drawresult').textContent='READY FOR LAUNCH';$('ballphase').textContent='READY';
+ $('ballcount').textContent='BALL 0 / 5';$('ball').className='ball';
+ $('drawlog').innerHTML='<i>?</i><i>?</i><i>?</i><i>?</i><i>?</i>';
+}
+function runsIn(ids){let out=[],r=[];for(let i of ids){if(marks.has(mainCard[i]))r.push(i);
+ else{if(r.length>=3)out.push(r.slice());r=[]}}if(r.length>=3)out.push(r.slice());return out}
+function lineWins(){
+ let w=[];
+ for(let ids of LINES)for(let pos of runsIn(ids))w.push({positions:pos,len:pos.length});
+ if(features.includes('SLASH BINGO')||features.includes('FULL SLASH BINGO')){
+  for(let p of SLASH4)if(p.every(i=>marks.has(mainCard[i])))w.push({positions:p,len:4});
+  if(features.includes('FULL SLASH BINGO'))
+   for(let p of SLASH3)if(p.every(i=>marks.has(mainCard[i])))w.push({positions:p,len:3});
+ }
+ w.forEach(x=>{x.mult=1;for(let s of superLines){
+  let idx=x.positions.map(p=>s.ids.indexOf(p));
+  if(idx.every(v=>v>=0)&&idx.every((v,i)=>i===0||v===idx[i-1]+1))x.mult=Math.max(x.mult,s.mult)}});
+ return w;
+}
+function bonusLines(){let n=0;for(let ids of LINES)if(ids.every(i=>bonusMarks.has(bonusCard[i])))n++;return n}
+function waitingNumbers(){
+ let out=[];
+ for(let n=1;n<=25;n++){if(marks.has(n))continue;marks.add(n);
+  if(lineWins().length)out.push(n);marks.delete(n)}
+ return out;
+}
+function colorReward(stage){
+ if(stage!==colorStage+1)return;colorStage=stage;
+ let amount=[20,60,160][stage-1]+colorBet*[2,6,16][stage-1];
+ colorWin=Math.min(9999,colorWin+amount);
+ say('COLOR BONUS '+stage+'/3 獲得！合計 '+colorWin+' MEDALS');
+}
+function markDead(group){features.filter(f=>groups[group].includes(f)).forEach(f=>deadFeatures.add(f))}
+function apply(n,color){
+ let before=lineWins().map(x=>x.positions.join(',')).join('|');
+ marks.add(n);
+ let pos=mainCard.indexOf(n),r=Math.floor(pos/5),c=pos%5,
+  add=(rr,cc)=>{if(rr>=0&&rr<5&&cc>=0&&cc<5)marks.add(mainCard[rr*5+cc])};
+ let slot=draws.length+1;
+ if(slot===3){
+  let ok=draws.slice(0,2).every(x=>x.n%5!==0)&&n%5!==0;
+  if(ok){if(features.includes('BONUS FREE')){let xs=[7,11,13,17].filter(i=>!marks.has(mainCard[i]));
+    if(xs.length)marks.add(mainCard[xs[rand(xs.length)]])}
+   if(features.includes('BONUS CENTER'))marks.add(mainCard[12])}
+  else markDead('green');
+  if(mode==='bonus'){if(ok)colorReward(1);else colorStage=-99}
+ }
+ if(slot===4){
+  if(color==='YELLOW'&&n%5===0){
+   if(features.includes('ODDS UP'))oddsUp=Math.max(oddsUp,2);
+   if(features.includes('SUPER ODDS UP'))oddsUp=Math.max(oddsUp,3);
+   if(features.includes('W-NUMBERS'))marks.add(n===25?1:n+1);
+   if(features.includes('T-NUMBERS')){marks.add(n===1?25:n-1);marks.add(n===25?1:n+1)}
+   if(mode==='bonus')colorReward(2);
+  }else{markDead('yellow');if(mode==='bonus')colorStage=-99}
+ }
+ if(slot===5){
+  if(color==='RED'&&n%5===0){
+   if(features.includes('RED SIDE')){add(r,c-1);add(r,c+1)}
+   if(features.includes('RED LENGTH')){add(r-1,c);add(r+1,c)}
+   if(features.includes('RED CROSS')){add(r,c-1);add(r,c+1);add(r-1,c);add(r+1,c)}
+   if(features.includes('RED X')){add(r-1,c-1);add(r-1,c+1);add(r+1,c-1);add(r+1,c+1)}
+   if(mode==='bonus')colorReward(3);
+  }else{markDead('red');if(mode==='bonus')colorStage=-99}
+ }
+ let after=lineWins().map(x=>x.positions.join(',')).join('|'),
+  old=new Set(before.split('|').filter(Boolean)),
+  trigger=after.split('|').filter(Boolean).some(x=>!old.has(x));
+ if(slot>=3&&trigger)bonusMarks.add(n);
+ return trigger;
+}
+function colorFor(slot){return slot<3?'GREEN':slot===3?(Math.random()<P.yellowRate?'YELLOW':'GREEN'):(Math.random()<P.redRate?'RED':'GREEN')}
+function pick(){let used=new Set(draws.map(x=>x.n)),n;
+ do{let q=Math.random();n=q<P.ring[0]?rand(10)+1:q<P.ring[0]+P.ring[1]?rand(10)+11:rand(5)+21}while(used.has(n));return n}
+function pocketGeo(n){let w=$('wheel'),size=w.clientWidth||210,ring=n<=10?0:n<=20?1:2,count=ring===2?5:10,
+ i=ring===0?n-1:ring===1?n-11:n-21,a=i/count*Math.PI*2-Math.PI/2,
+ r=size*(ring===0?.415:ring===1?.29:.16),p=Math.max(13,Math.round(size*(ring===2?.095:.105)));
+ return{a:a,r:r,s:p}}
+function renderWheel(){let w=$('wheel');w.querySelectorAll('.pocket').forEach(x=>x.remove());
+ for(let n=1;n<=25;n++){let g=pocketGeo(n),p=document.createElement('div');p.className='pocket';p.textContent=n;
+ p.style.cssText='width:'+g.s+'px;height:'+g.s+'px;left:calc(50% - '+g.s/2+'px);top:calc(50% - '+g.s/2+'px);font-size:'+Math.max(6,g.s*.44)+'px;transform:translate('+Math.cos(g.a)*g.r+'px,'+Math.sin(g.a)*g.r+'px)';
+ w.appendChild(p)}}
 let wheelResize;addEventListener('resize',()=>{clearTimeout(wheelResize);wheelResize=setTimeout(renderWheel,120)});
-function greenConditionMet(){return draws.length>=3&&draws.slice(0,3).every(x=>x.n%5!==0)}
-function renderCards(){let stars=new Set();[...superLines,...(greenConditionMet()&&(features.includes('SUPER LINE')||features.includes('HYPER LINE'))?extraSuperLines:[])].forEach(id=>baseLineDefs()[id].forEach(i=>stars.add(i)));$('cardtag').textContent=ride?(rideBet<=600?'RIDE / SUPER JP 30,000':'RIDE / JACKPOT ×50'):'YOUR CARD';$('maincard').innerHTML=mainCard.map((n,i)=>'<div class="spot '+(marks.has(n)?'hit ':'')+(stars.has(i)?'superline ':'')+(rotatingCells.has(i)?'rotating ':'')+(ride&&([2,22,10,14].includes(i)||(rideBet<=600&&i===12))?'jackpot-target ':'')+(ride&&rideBet<=600&&i===12?'jackpot-center':'')+'">'+n+'</div>').join('');$('bonuscard').innerHTML=bonusCard.map(n=>'<span class="'+(bonusMarks.has(n)?'hit':'')+'">'+n+'</span>').join('');$('bonusstatus').textContent=bonusNext?'BONUS NEXT':bonusActive?(bonusStage>1?'SUPER STAGE':'BONUS GAME'):(bonusLines()?'BONUS READY':'COLLECTING');$('bonusinfo').textContent=bonusActive?'COLOR BONUS BET '+colorBet+' / WIN '+colorWin+'　STAGE '+Math.max(0,colorStage)+'/3':'TRIGGER '+bonusMarks.size+' / 25　LINES '+bonusLines()}
-function update(){ $('credits').textContent=credits.toLocaleString();$('bet').textContent=bet;$('round').textContent=String(round).padStart(2,'0');$('phase').textContent=({bet:'BET TIME',prepare:'BET CLOSE',rotate:'ZONE ROTATION',draw:'BALL DRAW',payout:'PAYOUT'})[phase];$('start').textContent=phase==='prepare'?'LOCK BET & DRAW':phase==='rotate'?'START 4TH BALL':'▶ START GAME';$('start').disabled=!['bet','prepare','rotate'].includes(phase)||(phase==='bet'&&credits<bet);$('betminus').disabled=phase!=='bet'||bet<=GAME_CONFIG.entryBet;$('betplus').disabled=phase!=='bet'||bet>=Math.min(GAME_CONFIG.maxBet,credits);$('addbet').disabled=phase!=='prepare'||credits<1||ride||(!bonusActive&&bet>=GAME_CONFIG.maxBet);$('add100').disabled=phase!=='prepare'||credits<10||ride||(!bonusActive&&bet+10>GAME_CONFIG.maxBet);document.querySelectorAll('.zonebtn').forEach(b=>b.disabled=!['draw','rotate'].includes(phase)||(phase==='draw'&&draws.length>=3))}
-function baseLineDefs(){return [...Array.from({length:5},(_,r)=>Array.from({length:5},(_,c)=>r*5+c)),...Array.from({length:5},(_,c)=>Array.from({length:5},(_,r)=>r*5+c)),[0,6,12,18,24],[4,8,12,16,20]]}
-function scanSpotLine(ids,kind,lineId){let out=[],run=[];for(let i of ids){if(marks.has(mainCard[i]))run.push(i);else{if(run.length>=3)out.push({positions:run.slice(),len:run.length,kind,lineId});run=[]}}if(run.length>=3)out.push({positions:run.slice(),len:run.length,kind,lineId});return out}
-function lineWins(){let defs=baseLineDefs(),w=[];defs.forEach((ids,id)=>w.push(...scanSpotLine(ids,id<10?'base':'diagonal',id)));
-if(features.includes('SLASH BINGO')||features.includes('FULL SLASH BINGO')){let slash4=[[1,7,13,19],[5,11,17,23],[3,7,11,15],[9,13,17,21]];slash4.forEach((p,i)=>w.push(...scanSpotLine(p,'slash4','s4-'+i)));if(features.includes('FULL SLASH BINGO')){let slash3=[[2,6,10],[6,10,14],[10,14,18],[14,18,22],[1,5,9],[5,9,13],[11,15,19],[15,19,23]];slash3.forEach((p,i)=>w.push(...scanSpotLine(p,'slash3','s3-'+i)))}}
-let greenOn=greenConditionMet(),extraOn=greenOn&&(features.includes('SUPER LINE')||features.includes('HYPER LINE'));w.forEach(x=>{let base=typeof x.lineId==='number'&&superLines.includes(x.lineId),extra=typeof x.lineId==='number'&&extraOn&&extraSuperLines.includes(x.lineId);x.mult=base?(greenOn&&features.includes('HYPER LINE')?3:2):extra?(features.includes('HYPER LINE')?3:2):1;if(x.kind==='slash4'||x.kind==='slash3')x.mult=1});return w}
-function addMain(n){marks.add(n)}
-function colorReward(stage){if(stage!==colorStage+1)return;colorStage=stage;let amount=Math.min(GAME_CONFIG.colorBonusCap,colorBet*GAME_CONFIG.colorBonusMultipliers[stage-1]);colorWin=amount;say('COLOR BONUS '+stage+'/3 +'+amount+' MEDALS');$('bonusinfo').textContent='COLOR BONUS '+stage+'/3　+'+colorWin}
-function apply(n,color){let before=lineWins().map(x=>x.positions.join(',')).join('|');addMain(n);let pos=mainCard.indexOf(n),r=Math.floor(pos/5),c=pos%5,add=(rr,cc)=>{if(rr>=0&&rr<5&&cc>=0&&cc<5)marks.add(mainCard[rr*5+cc])};
-if(color==='YELLOW'&&n%5===0){if(features.includes('ODDS UP'))oddsUp=Math.max(oddsUp,2);if(features.includes('SUPER ODDS UP'))oddsUp=Math.max(oddsUp,3);if(features.includes('W-NUMBERS'))marks.add(n===25?1:n+1);if(features.includes('T-NUMBERS')){marks.add(n===1?25:n-1);marks.add(n===25?1:n+1)}}
-if(color==='RED'&&n%5===0){if(features.includes('RED SIDE')){add(r,c-1);add(r,c+1)}if(features.includes('RED LENGTH')){add(r-1,c);add(r+1,c)}if(features.includes('RED CROSS')){add(r,c-1);add(r,c+1);add(r-1,c);add(r+1,c)}if(features.includes('RED X')){add(r-1,c-1);add(r-1,c+1);add(r+1,c-1);add(r+1,c+1)}}
-let slot=draws.length+1;if(slot===3){let ok=draws.slice(0,2).every(x=>x.n%5!==0)&&n%5!==0;if(ok){if(features.includes('BONUS FREE')){let xs=[7,11,13,17].filter(i=>!marks.has(mainCard[i]));if(xs.length)marks.add(mainCard[xs[rand(xs.length)]])}if(features.includes('BONUS CENTER'))marks.add(mainCard[12])}if(bonusActive){if(ok)colorReward(1);else colorStage=-99}}
-if(slot===4&&bonusActive){if(color==='YELLOW'&&n%5===0)colorReward(2);else colorStage=-99}
-if(slot===5&&bonusActive){if(color==='RED'&&n%5===0)colorReward(3);else colorStage=-99}
-let after=lineWins().map(x=>x.positions.join(',')).join('|'),old=new Set(before.split('|').filter(Boolean)),trigger=after.split('|').filter(Boolean).some(x=>!old.has(x));if(slot>=3&&trigger)bonusMarks.add(n);return trigger}
-function colorFor(slot){return slot<3?'GREEN':slot===3?(Math.random()<GAME_CONFIG.yellowRate?'YELLOW':'GREEN'):(Math.random()<GAME_CONFIG.redRate?'RED':'GREEN')}
-function pick(){let used=new Set(draws.map(x=>x.n)),n;do{let q=Math.random(),w=GAME_CONFIG.ringWeights;n=q<w[0]?rand(10)+1:q<w[0]+w[1]?rand(10)+11:rand(5)+21}while(used.has(n));return n}
-function animate(n,color){let b=$('ball'),g=pocketGeo(n);b.className='ball '+(color==='YELLOW'?'yellow':color==='RED'?'red':'');b.style.setProperty('--dx',Math.cos(g.a)*g.r+'px');b.style.setProperty('--dy',Math.sin(g.a)*g.r+'px');b.style.setProperty('--dx1',Math.cos(g.a)*g.r*.5+'px');b.style.setProperty('--dy1',Math.sin(g.a)*g.r*.5+'px');void b.offsetWidth;b.classList.add('fly')}
-function draw(){if(phase!=='draw')return;let slot=draws.length,color=colorFor(slot),n=pick();$('ballphase').textContent=color;$('drawresult').textContent='BALL '+(slot+1)+' / 5';$('ballcount').textContent='BALL '+(slot+1)+' / 5　RETURN '+returnCount;animate(n,color);beep(color==='RED'?330:color==='YELLOW'?580:470);ballTimer=setTimeout(()=>{if(Math.random()<GAME_CONFIG.returnRate){returnCount++;$('drawresult').textContent='RETURN! RE-THROW';say('RETURN！色と番号を再抽選');beep(180);ballTimer=setTimeout(draw,600);return}let trig=apply(n,color);draws.push({n,color});renderFeatures();$('drawlog').children[slot].textContent=n;$('drawlog').children[slot].className=color[0].toLowerCase();renderCards();say(color+' BALL '+n+' IN！'+(trig?' MAIN BINGO TRIGGER':''));
-if(slot===2){phase='rotate';rotationSeconds=10;update();$('drawresult').textContent='ZONE ROTATION 10s';rotationTimer=setInterval(()=>{rotationSeconds--;$('drawresult').textContent='ZONE ROTATION '+rotationSeconds+'s';if(rotationSeconds<=0)lockFourth()},1000);return}
-if(slot===4){ballTimer=setTimeout(finish,800);return}ballTimer=setTimeout(draw,800)},1000)}
-function lockFourth(){if(phase!=='rotate')return;clearInterval(rotationTimer);phase='draw';update();say('ZONE操作終了。4球目を発射！');draw()}
-function zones(z){/* Clockwise perimeter order: TL → TR → BR → BL. */let std=[[0,1,6,5],[3,4,9,8],[15,16,21,20],[18,19,24,23]],dia=[[1,7,11,5],[3,9,13,7],[11,17,21,15],[13,19,23,17]],five=[[0,1,6,5,10],[2,3,4,9,8],[15,16,22,21,20],[14,19,24,23,18]];return features.includes('5-SPOTS')?five[z]:features.includes('4-DIAMOND')?dia[z]:std[z]}
-function rotate(z){if(!['draw','rotate'].includes(phase)||(phase==='draw'&&draws.length>=3))return;let p=zones(z),v=p.map(i=>mainCard[i]);p.forEach((x,i)=>mainCard[p[(i+1)%p.length]]=v[i]);rotatingCells=new Set(p);renderCards();clearTimeout(rotate.anim);rotate.anim=setTimeout(()=>{rotatingCells.clear();renderCards()},680);beep(700);say('ZONE '+String.fromCharCode(65+z)+' ROTATE！')}
-function payout(len){if(ride){let b=rideBet*rideOdds;return len===3?b:len===4?b*3:b*8}if(roulette==='HYPER')return odds*(odds===GAME_CONFIG.maxOdds?10:8);if(roulette==='SUPER'&&len>=4)return odds*(odds===GAME_CONFIG.maxOdds?10:8);if(roulette==='SUPER'&&len===3)return odds*3;return len===3?odds:len===4?odds*3:odds*(odds===GAME_CONFIG.maxOdds?10:8)}
-function finish(){if(phase!=='draw')return;phase='payout';clearTimeout(ballTimer);clearInterval(rotationTimer);let wins=lineWins(),total=0;renderFeatures();wins.forEach(w=>total+=payout(w.len)*oddsUp*(w.mult||1));let corners=[0,4,20,24].every(i=>marks.has(mainCard[i]));if(corners){let cornerOdds=features.includes('HI-RATE 4 CORNER')?6:features.includes('4 CORNER')?3:0;if(roulette==='SUPER')cornerOdds=3;if(roulette==='HYPER')cornerOdds=8;if(cornerOdds)total+=odds*cornerOdds*oddsUp;}
-let bLines=bonusLines(),wasBonus=bonusActive,jp='';if(ride){let side=[2,22,10,14].every(i=>marks.has(mainCard[i])),center=marks.has(mainCard[12]);if(side){if(rideBet<=600&&center){total+=30000;jp='SUPER JACKPOT +30,000'}else{total+=rideBet*50;jp='JACKPOT +'+(rideBet*50)}}}
-if(!ride&&!bonusActive&&bLines){bonusNext=true;bonusQueue=bLines;bonusChain=0;bonusSuper=false;bonusStage=1}
-if(bonusActive){total+=colorWin;if(bLines)bonusQueue+=bLines;if(bonusQueue>0){bonusNext=true;bonusSuper=true;bonusStage=2}else{bonusNext=false;bonusSuper=false;bonusStage=0;bonusChain=0;noRideNext=true}}
-total=Math.round(total);rideAvailable=total>0&&!ride&&!bonusActive&&!bonusNext&&!noRideNext;rideWin=total;$('ride').disabled=!rideAvailable;if(wasBonus)noRideNext=true;else if(noRideNext)noRideNext=false;
-credits+=total;history.unshift({round,balls:draws.map(d=>d.color[0]+d.n).join(' / '),win:total,mode:ride?'RIDE':wasBonus?'BONUS':'NORMAL'});history=history.slice(0,4);$('history').innerHTML=history.map(h=>'<div class="historyrow"><b>#'+h.round+' '+h.mode+'</b><span>'+h.balls+'</span><strong>'+h.win.toLocaleString()+'</strong></div>').join('');
-$('lastwin').textContent=total.toLocaleString();renderCards();update();$('modalTitle').textContent=jp|| (bonusNext?'BONUS GAME!':wins.length?'SPOT BINGO!':'GAME OVER');$('modalText').textContent=(jp?jp+'\n':'')+(wins.length?wins.map(w=>w.len+' SPOT'+(w.mult>1?' ×'+w.mult:'')).join(' / '):'NO BINGO')+'\nODDS '+odds+' / BET '+bet+'\nWIN '+total.toLocaleString()+' MEDALS'+(bonusNext?'\nNEXT GAME FREE BONUS':'');$('overlay').classList.add('show');say(total?'WIN '+total.toLocaleString()+' MEDALS！':'GAME OVER');beep(total?960:300,.3);if(wasBonus)bonusActive=false;if(ride)bet=preRideBet;ride=false;renderCards();update()}
-function startRound(){if(phase!=='bet')return;let enter=bonusNext;if(!enter&&credits<bet)return say('メダル不足。+100で補充してね');if(!enter)credits-=bet;else{bonusNext=false;bonusActive=true;bonusStage=bonusChain>0?2:1;bonusChain++;if(bonusQueue>0)bonusQueue--;bonusSuper=bonusStage>1;bonusCard=card();bonusMarks.clear();colorStage=0;colorWin=0;colorBet=bet}
-round++;draws=[];marks.clear();returnCount=0;oddsUp=1;roulette='';rideAvailable=false;$('ride').disabled=true;mainCard=card();
-if(bonusActive){features=[bonusStage>1?'5-SPOTS':'4-DIAMOND',bonusStage>1?'FULL SLASH BINGO':'SLASH BINGO',bonusStage>1?'HI-RATE 4 CORNER':'4 CORNER',bonusStage>1?(Math.random()<.5?'BONUS CENTER':'HYPER LINE'):(Math.random()<.5?'BONUS FREE':'SUPER LINE'),bonusStage>1?(Math.random()<.5?'SUPER ODDS UP':'T-NUMBERS'):(Math.random()<.5?'ODDS UP':'W-NUMBERS'),bonusStage>1?(Math.random()<.5?'RED CROSS':'RED X'):(Math.random()<.5?'RED SIDE':'RED LENGTH')];odds=(3+rand(28))*10}
-else if(ride){features=[];odds=10}else{features=[];odds=GAME_CONFIG.entryOdds}
-chooseSuperLines();
-renderFeatures();renderCards();$('drawresult').textContent='GREEN BALLS INCOMING';$('ballphase').textContent='3 GREEN';$('ballcount').textContent='BALL 0 / 5';$('drawlog').innerHTML='<i>?</i><i>?</i><i>?</i><i>?</i><i>?</i>';phase='prepare';update();say(bonusActive?'BONUS GAME！BET不要。+1/+10はCOLOR BONUS強化。':ride?'RIDE GAME！全BET。':'BET受付中。+1 / +10でオッズ・FEATUREを強化！');beep(620)}
-function lock(){if(phase==='bet')return startRound();if(phase==='rotate')return lockFourth();if(phase==='prepare'){if(!bonusActive&&!ride&&Math.random()<GAME_CONFIG.rouletteChanceRate)roulette=Math.random()<GAME_CONFIG.rouletteTierRate?'SUPER':'HYPER';renderFeatures();phase='draw';update();say(roulette?'ROULETTE CHANCE '+roulette+'！':'BET締切！抽選開始');draw()}}
-function addBet(n){if(phase!=='prepare'||credits<n||ride)return;if(bonusActive){credits-=n;colorBet+=n;$('bonusinfo').textContent='COLOR BONUS BET '+colorBet+' / WIN '+colorWin;update();return}if(bet+n>GAME_CONFIG.maxBet)return toast('BET上限 '+GAME_CONFIG.maxBet);credits-=n;bet+=n;let msg=rollBetResult();renderFeatures();update();say('追加BET +'+n+' / ODDS '+odds+' / '+msg)}
-function rideStart(){if(!rideAvailable||phase!=='bet'||noRideNext||bonusNext)return;rideBet=Math.min(rideWin,GAME_CONFIG.rideBetCap);preRideBet=bet;rideOdds=[1.5,2,3,5][rand(4)];bet=rideBet;ride=true;rideAvailable=false;$('ride').disabled=true;$('modalTitle').textContent='RIDE GAME';$('modalText').textContent='獲得メダル '+rideBet+' 枚を全BET。3 SPOT ×'+rideOdds+' / 4 SPOT ×'+(rideOdds*3)+' / 5 SPOT ×'+(rideOdds*8)+'.';$('overlay').classList.add('show')}
-$('start').onclick=lock;$('betminus').onclick=()=>{if(phase==='bet'){bet=Math.max(GAME_CONFIG.entryBet,bet-1);update()}};$('betplus').onclick=()=>{if(phase==='bet'){bet=Math.min(GAME_CONFIG.maxBet,credits,bet+1);update()}};$('addbet').onclick=()=>addBet(1);$('add100').onclick=()=>addBet(10);$('creditadd').onclick=()=>{credits+=100;update();toast('練習用メダル +100')};$('ride').onclick=rideStart;$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♫':'♪';toast(sound?'SOUND ON':'SOUND OFF')};$('help').onclick=()=>{$('modalTitle').textContent='HOW TO PLAY';$('modalText').textContent='BETは10枚から。抽選前の追加BETでオッズ・FEATUREを変化。緑3球→黄/緑→赤/緑。RETURNは色も番号も再抽選。3球確定後は10秒間ZONE操作。3スポット以上の連続が配当。メインカードでビンゴを成立させた3〜5球目の番号がBONUS CARDに反映され、5並びで次ゲーム無料。ライドは通常ゲームの獲得メダルをBET。';$('overlay').classList.add('show')};
+function animate(n,color){let b=$('ball'),g=pocketGeo(n);
+ b.className='ball '+(color==='YELLOW'?'yellow':color==='RED'?'red':'');
+ b.style.setProperty('--dx',Math.cos(g.a)*g.r+'px');b.style.setProperty('--dy',Math.sin(g.a)*g.r+'px');
+ b.style.setProperty('--dx1',Math.cos(g.a)*g.r*.5+'px');b.style.setProperty('--dy1',Math.sin(g.a)*g.r*.5+'px');
+ void b.offsetWidth;b.classList.add('fly')}
+function draw(){
+ if(phase!=='draw')return;
+ let slot=draws.length,color=colorFor(slot),n=pick();
+ $('ballphase').textContent=color;$('drawresult').textContent='BALL '+(slot+1)+' / 5';
+ $('ballcount').textContent='BALL '+(slot+1)+' / 5　RETURN '+returnCount;
+ animate(n,color);beep(color==='RED'?330:color==='YELLOW'?580:470);
+ ballTimer=setTimeout(()=>{
+  if(Math.random()<P.returnRate){returnCount++;$('drawresult').textContent='RETURN! RE-THROW';
+   say('RETURN！色と番号を再抽選');beep(180);ballTimer=setTimeout(draw,600);return}
+  let trig=apply(n,color);draws.push({n,color});
+  $('drawlog').children[slot].textContent=n;
+  $('drawlog').children[slot].className=color[0].toLowerCase();
+  renderCards();renderFeatures();
+  let wait=(slot===2||slot===3)?waitingNumbers():[];
+  $('featuremsg').textContent=color+' BALL → '+n+(trig?' / BONUS TRIGGER':'')+(wait.length?' / 待ち: '+wait.join(','):'');
+  say(color+' BALL '+n+' IN！'+(trig?' MAIN BINGO TRIGGER':''));
+  if(slot===2){phase='rotate';rotationSeconds=10;update();
+   $('drawresult').textContent='ZONE ROTATION 10s';
+   rotationTimer=setInterval(()=>{rotationSeconds--;
+    $('drawresult').textContent='ZONE ROTATION '+rotationSeconds+'s';
+    if(rotationSeconds<=0)lockFourth()},1000);return}
+  if(slot===4){ballTimer=setTimeout(finish,800);return}
+  ballTimer=setTimeout(draw,800);
+ },1000);
+}
+function lockFourth(){if(phase!=='rotate')return;clearInterval(rotationTimer);phase='draw';update();
+ say('ZONE操作終了。4球目を発射！');draw()}
+function zones(z){
+ let std=[[0,1,6,5],[3,4,9,8],[15,16,21,20],[18,19,24,23]],
+  dia=[[1,5,11,7],[3,7,13,9],[11,15,21,17],[13,17,23,19]],
+  five=[[0,1,6,5,10],[2,3,4,9,8],[15,16,21,22,20],[14,19,24,23,18]];
+ return features.includes('5-SPOTS')?five[z]:features.includes('4-DIAMOND')?dia[z]:std[z];
+}
+function rotate(z){
+ if(!['draw','rotate'].includes(phase)||(phase==='draw'&&draws.length>=3))return;
+ let p=zones(z),v=p.map(i=>mainCard[i]);
+ p.forEach((x,i)=>mainCard[p[(i+1)%p.length]]=v[i]);
+ rotatingCells=new Set(p);renderCards();
+ clearTimeout(rotate.anim);rotate.anim=setTimeout(()=>{rotatingCells.clear();renderCards()},680);
+ beep(700);say('ZONE '+String.fromCharCode(65+z)+' ROTATE！');
+}
+function payout(len){
+ let base=baseOdds(),five=(!whiteMult&&odds===300)?10:8;
+ if(mode==='ride')return rideBet*rideOdds*(len===3?1:len===4?3:8);
+ if(roulette==='HYPER')return base*five;
+ if(roulette==='SUPER')return len===3?base*3:base*five;
+ return len===3?base:len===4?base*3:base*five;
+}
+function finish(){
+ if(phase!=='draw')return;phase='payout';
+ clearTimeout(ballTimer);clearInterval(rotationTimer);
+ let wins=lineWins(),total=0;
+ wins.forEach(w=>total+=payout(w.len)*oddsUp*w.mult);
+ let corners=[0,4,20,24].every(i=>marks.has(mainCard[i]));
+ if(corners&&(features.includes('4 CORNER')||features.includes('HI-RATE 4 CORNER'))){
+  let cp=baseOdds()*(features.includes('HI-RATE 4 CORNER')?6:3);
+  if(roulette==='SUPER')cp*=3;if(roulette==='HYPER')cp*=8;
+  total+=cp*oddsUp;
+ }
+ let jp='';
+ if(mode==='ride'){
+  let side=[2,22,10,14].every(i=>marks.has(mainCard[i])),center=marks.has(mainCard[12]);
+  if(side){if(rideBet<=600&&center){total+=30000;jp='SUPER JACKPOT +30,000'}
+   else{total+=rideBet*50;jp='JACKPOT +'+(rideBet*50).toLocaleString()}}
+ }
+ if(mode==='bonus')total+=colorWin;
+ total=Math.round(total);credits+=total;
+ let newBonusLines=bonusLines()-bonusLinesCounted;
+ if(newBonusLines>0){bonusQueue+=newBonusLines;bonusLinesCounted=bonusLines()}
+ if(mode==='bonus'&&bonusQueue===0){noRideNext=true;resetBonusCard=true}
+ rideAvailable=(mode==='normal'||mode==='ride')&&total>0&&bonusQueue===0;
+ rideWin=total;
+ history.unshift({round,balls:draws.map(d=>d.color[0]+d.n).join(' / '),win:total,
+  mode:mode==='ride'?'RIDE':mode==='bonus'?(bonusStage>1?'SUPER':'BONUS'):'NORMAL'});
+ history=history.slice(0,4);
+ $('history').innerHTML=history.map(h=>'<div class="historyrow"><b>#'+h.round+' '+h.mode+'</b><span>'+h.balls+'</span><strong>'+h.win.toLocaleString()+'</strong></div>').join('');
+ $('lastwin').textContent=total.toLocaleString();
+ renderCards();renderFeatures();update();
+ $('modalTitle').textContent=jp||(bonusQueue>0?'BONUS GAME!':wins.length?'SPOT BINGO!':'GAME OVER');
+ $('modalText').textContent=(jp?jp+'\n':'')
+  +(wins.length?wins.map(w=>w.len+' SPOT'+(w.mult>1?' ×'+w.mult:'')).join(' / '):'NO BINGO')
+  +'\n'+(mode==='ride'?('RIDE BET '+rideBet+' ×'+rideOdds):('ODDS '+(whiteMult?'BET×'+whiteMult:odds)+' / BET '+bet))
+  +'\nWIN '+total.toLocaleString()+' MEDALS'
+  +(bonusQueue>0?'\nNEXT: BONUS GAME ×'+bonusQueue:'')
+  +(rideAvailable?'\nRIDE GAMEに挑戦できる！':'');
+ $('overlay').classList.add('show');
+ say(total?'WIN '+total.toLocaleString()+' MEDALS！':'GAME OVER');beep(total?960:300,.3);
+}
+function lock(){
+ if(phase==='rotate')return lockFourth();
+ if(phase!=='bet')return;
+ if(mode==='normal'&&bet<10)return say('まず+10でエントリー！');
+ if(mode==='normal'&&Math.random()<P.rouletteChance)roulette=Math.random()<.5?'SUPER':'HYPER';
+ phase='draw';renderFeatures();update();
+ say(roulette?'ROULETTE CHANCE '+roulette+'！':'BET締切！抽選開始');draw();
+}
+function rideStart(){
+ if(phase!=='bet'||mode!=='normal'||!rideAvailable||rideBlocked||bonusQueue>0)return;
+ mode='ride';rideBet=Math.min(rideWin,1000);credits-=rideBet;bet=rideBet;
+ rideOdds=[1.5,2,3,5][rand(4)];features=[];deadFeatures.clear();
+ superLines=pickSuperLines(2,2,[]);rideAvailable=false;
+ renderFeatures();renderCards();update();
+ say('RIDE GAME！'+rideBet+'枚を全BET。3 SPOT ×'+rideOdds+' / 4 SPOT ×'+(rideOdds*3)+' / 5 SPOT ×'+(rideOdds*8)+'。LOCKで開始！');
+ beep(760,.2);
+}
+function renderFeatures(){
+ $('features').innerHTML=featureNames.map(n=>'<div class="feature '+(features.includes(n)?'on ':'')+(deadFeatures.has(n)?'dead':'')+'"><span>'+n+'</span><em>'+(deadFeatures.has(n)?'×':features.includes(n)?'●':'○')+'</em></div>').join('');
+ $('featuremsg').textContent=(roulette?'ROULETTE '+roulette+' / ':'')
+  +(mode==='ride'?('RIDE ×'+rideOdds):('ODDS '+(whiteMult?'BET×'+whiteMult:odds)+' '+oddsColorName()))
+  +' / '+(features.join(' · ')||'NO FEATURE');
+}
+function renderCards(){
+ let superCells=new Set();superLines.forEach(s=>s.ids.forEach(i=>superCells.add(i)));
+ $('cardtag').textContent=mode==='ride'?'RIDE / JACKPOT TARGETS':mode==='bonus'?(bonusStage>1?'SUPER STAGE':'BONUS GAME'):'YOUR CARD';
+ $('maincard').innerHTML=mainCard.map((n,i)=>'<div class="spot '+(marks.has(n)?'hit ':'')+(superCells.has(i)?'superline ':'')+(rotatingCells.has(i)?'rotating ':'')+(mode==='ride'&&[2,22,10,14,12].includes(i)?'jackpot-target ':'')+(mode==='ride'&&i===12?'jackpot-center':'')+'">'+n+'</div>').join('');
+ $('bonuscard').innerHTML=bonusCard.map(n=>'<span class="'+(bonusMarks.has(n)?'hit':'')+'">'+n+'</span>').join('');
+ $('bonusstatus').textContent=bonusQueue>0?'BONUS ×'+bonusQueue:mode==='bonus'?(bonusStage>1?'SUPER STAGE':'BONUS GAME'):'COLLECTING';
+ $('bonusinfo').textContent='TRIGGER '+bonusMarks.size+' / 25　LINES '+bonusLines()+(mode==='bonus'?'　COLOR BET '+colorBet+' WIN '+colorWin:'');
+}
+function update(){
+ $('credits').textContent=credits.toLocaleString();
+ $('bet').textContent=mode==='bonus'?colorBet:bet;
+ $('oddsdisp').textContent=mode==='ride'?('RIDE ×'+rideOdds+' / JP BET×50')
+  :mode==='bonus'?('ODDS '+odds+' '+oddsColorName()+' / COLOR BONUS')
+  :('ODDS '+(whiteMult?'BET×'+whiteMult:odds)+' '+oddsColorName());
+ $('round').textContent=String(round).padStart(2,'0');
+ $('phase').textContent=({bet:mode==='bonus'?'BONUS BET':mode==='ride'?'RIDE READY':'BET TIME',rotate:'ZONE ROTATION',draw:'BALL DRAW',payout:'PAYOUT'})[phase];
+ $('start').textContent=phase==='rotate'?'START 4TH BALL':mode==='bonus'?'START BONUS GAME':mode==='ride'?'START RIDE GAME':'LOCK BET & DRAW';
+ $('start').disabled=!(phase==='bet'||phase==='rotate')||(phase==='bet'&&mode==='normal'&&bet<10);
+ $('addbet').disabled=phase!=='bet'||mode==='ride'||credits<1||(mode==='normal'&&bet<10);
+ $('add100').disabled=phase!=='bet'||mode==='ride'||credits<1;
+ $('ride').disabled=!(phase==='bet'&&mode==='normal'&&rideAvailable&&!rideBlocked&&bonusQueue===0);
+ document.querySelectorAll('.zonebtn').forEach(b=>b.disabled=!['draw','rotate'].includes(phase)||(phase==='draw'&&draws.length>=3));
+}
+$('start').onclick=lock;
+$('addbet').onclick=()=>betMedals(1);
+$('add100').onclick=()=>betMedals(10);
+$('creditadd').onclick=()=>{credits+=100;update();toast('練習用メダル +100')};
+$('ride').onclick=rideStart;
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♫':'♪';toast(sound?'SOUND ON':'SOUND OFF')};
+$('help').onclick=()=>{$('modalTitle').textContent='HOW TO PLAY';
+ $('modalText').textContent='+10でエントリー（最低10枚）。BETするたびにオッズとFEATUREが抽選され、オッズが3スポット配当になる。緑3球→黄/緑→赤/緑、RETURNは色も番号も再抽選。3球確定後10秒間ZONE操作。3スポット以上の連続が配当、スーパーラインは2倍。ビンゴを成立させた3〜5球目の番号がBONUS CARDに反映され、5並びで次ゲーム無料ボーナス。ライドは通常ゲームの獲得メダルを全BET。';
+ $('overlay').classList.add('show')};
 document.querySelectorAll('.zonebtn').forEach(b=>b.onclick=()=>rotate(Number(b.dataset.zone)));
-$('modalok').onclick=()=>{$('overlay').classList.remove('show');if(ride&&phase==='bet'){startRound();return}if(phase==='payout'){phase='bet';if(bonusNext){bonusCard=card();bonusMarks.clear();renderCards()}$('drawresult').textContent='READY FOR LAUNCH';$('ballphase').textContent='READY';$('ballcount').textContent='BALL 0 / 5';$('ball').className='ball';say('BETを決めて START GAME！')}update()};
-odds=GAME_CONFIG.entryOdds;mainCard=card();bonusCard=card();renderWheel();renderCards();renderFeatures();$('history').innerHTML='<div class="payout">NO HISTORY</div>';update();
+$('modalok').onclick=()=>{$('overlay').classList.remove('show');
+ if(phase==='payout')setupGame();update()};
+bonusCard=card();
+setupGame();renderWheel();
+$('history').innerHTML='<div class="payout">NO HISTORY</div>';
+update();
 })();
 </script></body></html>
