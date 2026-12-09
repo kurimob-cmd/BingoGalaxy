@@ -8,7 +8,7 @@ https://kurimob-cmd.github.io/BingoGalaxy/
 
 ## Implemented systems
 
-- **BET phase**: 10枚から開始。BET +1 / +10ごとに「オッズ上昇・FEATURE獲得・上位化・変化なし」を抽選。BET上限500枚。練習用クレジットは+100で補充。
+- **BET phase**: 10枚から開始し、初期オッズは20。BET +1 / +10ごとに「オッズ上昇・FEATURE獲得・上位化・変化なし」を抽選。オッズ進行度と未獲得FEATURE数に応じて抽選比率が変わるトレードオフモデル。BET上限500枚。練習用クレジットは+100で補充。
 - **Odds**: 3スポット配当をオッズそのものとして計算。10〜300、色帯（青・緑・黄・赤・紫）を表示。4スポット×3、5スポット×8、オッズ300の5スポットは3,000枚。
 - **5-ball draw**: 1〜3球目は緑、4球目は黄/緑、5球目は赤/緑。RETURN時は色・番号を再抽選。外周・中周・内周の重み付き抽選。
 - **Bingo lines**: 縦5・横5・斜め2の12ラインで3/4/5連続を判定。複数ラインは合算し、同一ライン内は最大連続数で精算。SLASH BINGO / FULL SLASH BINGOの追加ラインにも対応。
@@ -34,7 +34,7 @@ https://kurimob-cmd.github.io/BingoGalaxy/
 
 ## Tuning values
 
-非公開・推定パラメータは `index.html` 内の `GAME_CONFIG` にまとめています。主な項目はエントリーベット、BET/オッズ上限、リング別抽選重み、RETURN率、4球目黄率、5球目赤率、BET抽選比率、ルーレット発生率、COLOR BONUS倍率、RIDE上限です。実機映像や追加資料が得られた場合に調整できます。
+非公開・推定パラメータは `index.html` 内の `GAME_CONFIG` にまとめています。主な項目はエントリーベット、初期オッズ、BET/オッズ上限、リング別抽選重み、RETURN率、4球目黄率、5球目赤率、BET抽選比率、ルーレット発生率、COLOR BONUS倍率、RIDE上限です。実機映像や追加資料が得られた場合に調整できます。
 
 ## Run locally
 
