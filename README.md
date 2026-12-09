@@ -28,7 +28,7 @@ https://kurimob-cmd.github.io/BingoGalaxy/
 
 ## GitHub Pages
 
-Repository Settings → Pages → Source: **GitHub Actions**。`.github/workflows/pages.yml` が main への push 時にデプロイします。
+GitHub Pagesはmainブランチのルートを公開する設定を想定。mainへのpush後、GitHub Pagesの標準ビルド・デプロイが実行されます。
 
 ## Accuracy / known approximations
 
