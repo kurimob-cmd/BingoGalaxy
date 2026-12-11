@@ -460,18 +460,93 @@ button.creditadd{width:48px;height:34px;padding:0}
  .bottom .bonusgrid span{font-size:8px}
  .bottom .payout{font-size:6.5px}
 }
+
+/* ===== 4-quadrant layout: TL card / TR odds / BL winning numbers / BR feature ===== */
+.machine{display:grid;gap:8px;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+ grid-template-areas:"marquee marquee" "status status" "card odds" "draws feature" "message message" "controls controls" "footer footer"}
+.marquee{grid-area:marquee}.statusbar{grid-area:status;margin:0}
+.q-card{grid-area:card}.q-odds{grid-area:odds}.q-draws{grid-area:draws}.q-feature{grid-area:feature}
+#message{grid-area:message;margin:0}
+.controlbar{grid-area:controls;display:flex;gap:6px;align-items:stretch;background:linear-gradient(145deg,#1a2b4e,#0a142b);border:1px solid #45618b;border-radius:10px;padding:7px}
+footer{grid-area:footer}
+.quad{min-width:0;min-height:0;display:flex;flex-direction:column}
+.q-card .cardwrap{flex:1;display:flex}.q-card .numbers{flex:1;width:100%}
+.oddsgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;flex:1;align-content:stretch}
+.oddsgrid span{display:grid;place-items:center;border:1px solid #354d70;border-radius:5px;background:#0b1830;color:#8298b8;font:700 11px Orbitron;padding:3px 0}
+.oddsgrid span.passed{color:#cfe2ff;background:#1d3560;border-color:#4a6ea3}
+.oddsgrid span.white{color:#111;background:linear-gradient(180deg,#fff,#cfd8e6);border-color:#fff}
+.oddsgrid span.now{outline:3px solid var(--gold);color:#ffe28b;background:linear-gradient(180deg,#5a3c16,#2a1e08);box-shadow:0 0 12px #ffcf5066;z-index:1}
+.oddsgrid span.now.white{color:#111}
+.oddspay{margin-top:6px;font-size:10px;color:#a9bfdd;line-height:1.5;text-align:center}
+.oddspay b{color:var(--gold);font-family:Orbitron}
+.curdraws{display:flex;align-items:center;gap:5px;min-height:30px;padding:4px 6px;border:1px solid #38547b;border-radius:8px;background:#0a1730;margin-bottom:6px}
+.curdraws small{font:700 8px Orbitron;color:#9fb6d8;letter-spacing:.5px}
+.curdraws i,.historyrow i{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;background:#243a5c;border:1px solid #617c9f;font:700 10px Orbitron;color:#fff;font-style:normal;flex:0 0 auto}
+.curdraws i.g,.historyrow i.g{background:#08734d;border-color:#6affbb}
+.curdraws i.y,.historyrow i.y{background:#9b7015;border-color:#ffe06b}
+.curdraws i.r,.historyrow i.r{background:#9c2440;border-color:#ff8195}
+.historyrow{grid-template-columns:58px 1fr auto}
+.historyrow .hballs{display:flex;gap:3px;overflow:visible;white-space:normal}
+.historyrow i{width:19px;height:19px;font-size:8px}
+.bonusmini{margin-top:auto;padding-top:6px}
+.bonusmini .bonusgrid{grid-template-columns:repeat(10,1fr)}
+.bonusmini .bonusgrid span{aspect-ratio:auto;padding:2px 0;font-size:9px}
+.q-feature .features{flex:1;align-content:start}
+.cb-bet{display:flex;flex-direction:column;justify-content:center;min-width:74px}
+.cb-bet small{font-size:7px;color:#9fb6d8;letter-spacing:.3px;white-space:nowrap}
+.cb-bet strong{font:700 20px Orbitron;color:var(--gold);line-height:1.1}
+.controlbar .cb-btn{flex:0 0 44px;width:44px;height:auto;font-size:13px;font-weight:900}
+.controlbar .start{flex:1;min-width:0}
+.controlbar .ridebtn{flex:0 0 64px;width:64px;margin:0}
+/* wheel popup */
+.wheelpop{position:fixed;inset:0;z-index:15;background:#020713cc;display:none;place-items:center;padding:14px}
+.wheelpop.show{display:grid}
+.wheelpop .drawpanel{width:min(420px,94vw);text-align:center}
+.wheelpop .wheel{width:min(300px,78vw)}
+@media (max-width:760px) and (orientation:portrait){
+ .machine{height:100vh;height:100dvh;grid-template-rows:auto auto minmax(0,1.25fr) minmax(0,1fr) auto auto auto;gap:5px;padding:5px 6px}
+ .quad{padding:6px}
+ .spot{aspect-ratio:auto;min-height:0;font-size:clamp(16px,4.8vw,23px)}
+ .q-card .numbers{grid-template-rows:repeat(5,minmax(0,1fr))}
+ .zonebtn{padding:5px 1px;font-size:9px}.zonebtn span{font-size:6px}
+ .oddsgrid{gap:2px}.oddsgrid span{font-size:9px;padding:1px 0;border-radius:4px}
+ .oddspay{font-size:8px;margin-top:4px;line-height:1.4}
+ .curdraws{min-height:26px;padding:3px 4px;gap:3px;margin-bottom:4px}
+ .curdraws i{width:20px;height:20px;font-size:8px}
+ .historyrow{grid-template-columns:46px 1fr auto;font-size:7px;padding:2px 0}
+ .historyrow span{display:flex}
+ .historyrow i{width:16px;height:16px;font-size:7px}
+ .bonusmini .bonusgrid span{font-size:7px;padding:1px 0}
+ .bonusmini .payout{font-size:7px}
+ .features{gap:3px;grid-template-rows:repeat(9,minmax(0,1fr))}
+ .feature{padding:2px 3px;font-size:6.5px;white-space:nowrap;overflow:hidden}
+ .feature em{font-size:6px}
+ .q-feature .message{font-size:7px;margin-top:4px;min-height:0}
+ #message{font-size:9.5px;padding:0 2px}
+ .controlbar{padding:5px;gap:4px}
+ .cb-bet{min-width:58px}.cb-bet strong{font-size:16px}
+ .controlbar .cb-btn{flex-basis:38px;width:38px}
+ .controlbar .start{padding:10px 2px;font-size:11px}
+ .controlbar .ridebtn{flex-basis:52px;width:52px;font-size:8px;padding:4px 1px}
+ .wheelpop .wheel{width:min(280px,80vw)}
+}
+@media (max-width:365px) and (orientation:portrait){
+ .feature{font-size:5.8px}.oddsgrid span{font-size:8px}
+ .historyrow{grid-template-columns:40px 1fr auto}
+}
+@media(min-width:761px){.oddsgrid{align-content:start}.oddsgrid span{padding:12px 0;font-size:13px}}
 </style></head>
 <body><main class="machine">
 <header class="marquee"><div class="title">BINGO <span>GALAXY</span></div><div class="subtitle">COSMIC MEDAL CHALLENGE</div></header>
 <div class="statusbar"><div class="credits"><div class="medalbox"><small>MEDAL CREDIT</small><strong id="credits">500</strong></div><div class="medalbox"><small>LAST WIN</small><strong id="lastwin">0</strong></div><button class="mini creditadd" id="creditadd" title="練習用メダルを100枚追加">+100</button></div><div class="roundinfo">ROUND <b id="round">00</b><br><span id="phase">BET TIME</span></div></div>
-<div class="stage">
-<section class="cabinet"><div class="mainpanel"><div class="sectionhead"><b>MAIN BINGO CARD</b><span class="tag" id="cardtag">YOUR CARD</span></div><div class="cardwrap"><div class="numbers" id="maincard"></div></div><div class="boardtools"><button class="zonebtn" data-zone="0">A <span>左上ZONE</span></button><button class="zonebtn" data-zone="1">B <span>右上ZONE</span></button><button class="zonebtn" data-zone="2">C <span>左下ZONE</span></button><button class="zonebtn" data-zone="3">D <span>右下ZONE</span></button></div></div>
-<div class="controls"><div class="controlbox"><small>BET MEDALS (ENTRY 10)</small><div class="betrow"><strong id="bet">0</strong></div><small id="oddsdisp">ODDS 10</small></div><div class="controlbox"><small>BET / GAME</small><div class="betrow"><button class="mini" id="addbet" title="1枚BET">+1</button><button class="mini" id="add100" title="10枚BET">+10</button><button class="mini" id="sound">♫</button><button class="mini" id="help">?</button></div></div><button class="start" id="start">LOCK BET &amp; DRAW</button></div><div class="message" id="message">+10でエントリー。BETするたびオッズとFEATUREが抽選！</div></section>
-<aside class="rightcol"><section class="cabinet drawpanel"><div class="sectionhead"><b>COSMIC BALL LOTTERY</b><span class="tag" id="ballphase">READY</span></div><div class="wheel" id="wheel"><div class="hub">BG</div><div class="pocket">1</div><div class="pocket">2</div><div class="pocket">3</div><div class="pocket">4</div><div class="pocket">5</div><div class="pocket">6</div><div class="pocket">7</div><div class="pocket">8</div><div class="ball" id="ball"></div></div><div class="drawresult" id="drawresult">READY FOR LAUNCH</div><div class="ballcount" id="ballcount">BALL 0 / 5</div><div class="drawlog" id="drawlog"><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></div></section>
-<section class="cabinet featurepanel"><div class="sectionhead"><b>FEATURE SYSTEM</b><span class="tag">ACTIVE LIGHTS</span></div><div class="features" id="features"></div><div class="message" id="featuremsg">点灯したフィーチャーがゲーム中に発動！</div></section></aside>
-</div>
-<div class="bottom"><section class="cabinet"><div class="sectionhead"><b>BONUS CARD</b><span class="tag" id="bonusstatus">STANDBY</span></div><div class="bonusgrid" id="bonuscard"></div><div class="payout" id="bonusinfo">ボーナスカードがビンゴになるとボーナスゲーム突入！</div></section><section class="cabinet"><div class="sectionhead"><b>RECENT GAMES</b><span class="tag">LAST 4</span></div><div id="history" class="history"></div></section><section class="cabinet"><div class="sectionhead"><b>MEDAL BANK</b><span class="tag">PAYOUT</span></div><div class="payout">通常：3 SPOT＝オッズ、4 SPOT＝×3、5 SPOT＝×8（オッズ300時は3000）。<br>RIDE：3 SPOT＝BET×1.5/2/3/5、4 SPOT＝×3、5 SPOT＝×8。JP＝BET×50、SUPER JP＝30,000枚。<br><button class="ridebtn" id="ride" disabled>★ RIDE GAME（WINを全BET）</button></div></section></div>
+<section class="cabinet quad q-card"><div class="sectionhead"><b>MAIN BINGO CARD</b><span class="tag" id="cardtag">YOUR CARD</span></div><div class="cardwrap"><div class="numbers" id="maincard"></div></div><div class="boardtools"><button class="zonebtn" data-zone="0">A <span>左上ZONE</span></button><button class="zonebtn" data-zone="1">B <span>右上ZONE</span></button><button class="zonebtn" data-zone="2">C <span>左下ZONE</span></button><button class="zonebtn" data-zone="3">D <span>右下ZONE</span></button></div></section>
+<section class="cabinet quad q-odds"><div class="sectionhead"><b>ODDS TABLE</b><span class="tag" id="oddstag">ODDS 10</span></div><div class="oddsgrid" id="oddsgrid"></div><div class="oddspay" id="oddspay"></div></section>
+<section class="cabinet quad q-draws"><div class="sectionhead"><b>WINNING NUMBERS</b><span class="tag">当選番号</span></div><div class="curdraws" id="curdraws"></div><div id="history" class="history"></div><div class="bonusmini"><div class="sectionhead"><b>BONUS CARD</b><span class="tag" id="bonusstatus">STANDBY</span></div><div class="bonusgrid" id="bonuscard"></div><div class="payout" id="bonusinfo"></div></div></section>
+<section class="cabinet quad q-feature"><div class="sectionhead"><b>FEATURE</b><span class="tag">ACTIVE LIGHTS</span></div><div class="features" id="features"></div><div class="message" id="featuremsg"></div></section>
+<div class="message" id="message">+10でエントリー。BETするたびオッズとFEATUREが抽選！</div>
+<div class="controlbar"><div class="cb-bet"><small>BET (ENTRY 10)</small><strong id="bet">0</strong><small id="oddsdisp">ODDS 10</small></div><button class="mini cb-btn" id="addbet" title="1枚BET">+1</button><button class="mini cb-btn" id="add100" title="10枚BET">+10</button><button class="start" id="start">LOCK BET &amp; DRAW</button><button class="ridebtn" id="ride" disabled>★ RIDE</button><button class="mini cb-btn" id="sound">♫</button><button class="mini cb-btn" id="help">?</button></div>
 <footer>SEGA-STYLE MEDAL BINGO SIMULATOR · FAN-MADE BROWSER GAME</footer></main>
+<div class="wheelpop" id="wheelpop"><section class="cabinet drawpanel"><div class="sectionhead"><b>COSMIC BALL LOTTERY</b><span class="tag" id="ballphase">READY</span></div><div class="wheel" id="wheel"><div class="hub">BG</div><div class="ball" id="ball"></div></div><div class="drawresult" id="drawresult">READY FOR LAUNCH</div><div class="ballcount" id="ballcount">BALL 0 / 5</div><div class="drawlog" id="drawlog"><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></div></section></div>
 <div class="toast" id="toast"></div><div class="overlay" id="overlay"><div class="modal"><h2 id="modalTitle">BINGO!</h2><p id="modalText"></p><button id="modalok">CONTINUE</button></div></div>
 <script>
 (()=>{
@@ -579,7 +654,7 @@ function setupGame(){
   bonusChain=0;features=[];odds=10;whiteMult=0;
   say(rideAvailable&&!rideBlocked?'RIDE GAMEに挑戦できる！または+10で通常エントリー。':'+10でエントリー。BETするたびオッズとFEATUREが抽選！');
  }
- phase='bet';renderFeatures();renderCards();update();
+ phase='bet';showWheel(false);renderFeatures();renderCards();update();
  $('drawresult').textContent='READY FOR LAUNCH';$('ballphase').textContent='READY';
  $('ballcount').textContent='BALL 0 / 5';$('ball').className='ball';
  $('drawlog').innerHTML='<i>?</i><i>?</i><i>?</i><i>?</i><i>?</i>';
@@ -684,7 +759,7 @@ function draw(){
   let wait=(slot===2||slot===3)?waitingNumbers():[];
   $('featuremsg').textContent=color+' BALL → '+n+(trig?' / BONUS TRIGGER':'')+(wait.length?' / 待ち: '+wait.join(','):'');
   say(color+' BALL '+n+' IN！'+(trig?' MAIN BINGO TRIGGER':''));
-  if(slot===2){phase='rotate';rotationSeconds=10;update();
+  if(slot===2){phase='rotate';showWheel(false);rotationSeconds=10;update();
    $('drawresult').textContent='ZONE ROTATION 10s';
    rotationTimer=setInterval(()=>{rotationSeconds--;
     $('drawresult').textContent='ZONE ROTATION '+rotationSeconds+'s';
@@ -693,7 +768,7 @@ function draw(){
   ballTimer=setTimeout(draw,800);
  },1000);
 }
-function lockFourth(){if(phase!=='rotate')return;clearInterval(rotationTimer);phase='draw';update();
+function lockFourth(){if(phase!=='rotate')return;clearInterval(rotationTimer);phase='draw';update();showWheel(true);
  say('ZONE操作終了。4球目を発射！');draw()}
 function zones(z){
  let std=[[0,1,6,5],[3,4,9,8],[15,16,21,20],[18,19,24,23]],
@@ -717,7 +792,7 @@ function payout(len){
  return len===3?base:len===4?base*3:base*five;
 }
 function finish(){
- if(phase!=='draw')return;phase='payout';
+ if(phase!=='draw')return;phase='payout';showWheel(false);
  clearTimeout(ballTimer);clearInterval(rotationTimer);
  let wins=lineWins(),total=0;
  wins.forEach(w=>total+=payout(w.len)*oddsUp*w.mult);
@@ -740,10 +815,10 @@ function finish(){
  if(mode==='bonus'&&bonusQueue===0){noRideNext=true;resetBonusCard=true}
  rideAvailable=(mode==='normal'||mode==='ride')&&total>0&&bonusQueue===0;
  rideWin=total;
- history.unshift({round,balls:draws.map(d=>d.color[0]+d.n).join(' / '),win:total,
+ history.unshift({round,balls:draws.map(d=>'<i class="'+d.color[0].toLowerCase()+'">'+d.n+'</i>').join(''),win:total,
   mode:mode==='ride'?'RIDE':mode==='bonus'?(bonusStage>1?'SUPER':'BONUS'):'NORMAL'});
  history=history.slice(0,4);
- $('history').innerHTML=history.map(h=>'<div class="historyrow"><b>#'+h.round+' '+h.mode+'</b><span>'+h.balls+'</span><strong>'+h.win.toLocaleString()+'</strong></div>').join('');
+ $('history').innerHTML=history.map(h=>'<div class="historyrow"><b>#'+h.round+' '+h.mode+'</b><span class="hballs">'+h.balls+'</span><strong>'+h.win.toLocaleString()+'</strong></div>').join('');
  $('lastwin').textContent=total.toLocaleString();
  renderCards();renderFeatures();update();
  $('modalTitle').textContent=jp||(bonusQueue>0?'BONUS GAME!':wins.length?'SPOT BINGO!':'GAME OVER');
@@ -761,7 +836,7 @@ function lock(){
  if(phase!=='bet')return;
  if(mode==='normal'&&bet<10)return say('まず+10でエントリー！');
  if(mode==='normal'&&Math.random()<P.rouletteChance)roulette=Math.random()<.5?'SUPER':'HYPER';
- phase='draw';renderFeatures();update();
+ phase='draw';renderFeatures();update();showWheel(true);
  say(roulette?'ROULETTE CHANCE '+roulette+'！':'BET締切！抽選開始');draw();
 }
 function rideStart(){
@@ -787,7 +862,29 @@ function renderCards(){
  $('bonusstatus').textContent=bonusQueue>0?'BONUS ×'+bonusQueue:mode==='bonus'?(bonusStage>1?'SUPER STAGE':'BONUS GAME'):'COLLECTING';
  $('bonusinfo').textContent='TRIGGER '+bonusMarks.size+' / 25　LINES '+bonusLines()+(mode==='bonus'?'　COLOR BET '+colorBet+' WIN '+colorWin:'');
 }
-function update(){
+
+function renderOdds(){
+ let h='';
+ for(let v=10;v<=300;v+=10){
+  let cls=[];
+  if(WHITE_SLOTS[v])cls.push('white');
+  if(mode==='normal'&&v<odds)cls.push('passed');
+  if(mode!=='ride'&&v===odds)cls.push('now');
+  h+='<span class="'+cls.join(' ')+'">'+(WHITE_SLOTS[v]?'×'+WHITE_SLOTS[v]:v)+'</span>';
+ }
+ $('oddsgrid').innerHTML=h;
+ let base=baseOdds(),five=(!whiteMult&&odds===300)?3000:base*8;
+ $('oddstag').textContent=mode==='ride'?('RIDE ×'+rideOdds):('ODDS '+(whiteMult?'BET×'+whiteMult:odds)+' '+oddsColorName());
+ $('oddspay').innerHTML=mode==='ride'
+  ?('3 SPOT <b>BET×'+rideOdds+'</b> / 4 SPOT <b>×'+(rideOdds*3)+'</b> / 5 SPOT <b>×'+(rideOdds*8)+'</b><br>JP BET×50 / SUPER JP 30,000')
+  :('3 SPOT <b>'+base.toLocaleString()+'</b> / 4 SPOT <b>'+(base*3).toLocaleString()+'</b> / 5 SPOT <b>'+five.toLocaleString()+'</b><br>白色マス 50=×2 150=×6 290=×16（BET倍率）');
+ let cd='<small>NOW</small>';
+ for(let i=0;i<5;i++){let d=draws[i];
+  cd+=d?'<i class="'+d.color[0].toLowerCase()+'">'+d.n+'</i>':'<i>?</i>'}
+ $('curdraws').innerHTML=cd;
+}
+function showWheel(on){$('wheelpop').classList.toggle('show',!!on);if(on)renderWheel()}
+function update(){renderOdds();
  $('credits').textContent=credits.toLocaleString();
  $('bet').textContent=mode==='bonus'?colorBet:bet;
  $('oddsdisp').textContent=mode==='ride'?('RIDE ×'+rideOdds+' / JP BET×50')
