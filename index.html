@@ -342,6 +342,8 @@ footer{margin-top:7px}
 /* ===== Portrait phone layout v2: full-viewport cabinet, no dead space ===== */
 .mainpanel{display:contents}
 .feature.dead{opacity:.45;text-decoration:line-through}
+.feature.justgot{animation:featFlash .45s ease-in-out 4;border-color:#fff;color:#fff;box-shadow:0 0 18px #ffd94e}
+@keyframes featFlash{0%,100%{filter:brightness(1)}50%{filter:brightness(2.4);transform:scale(1.06)}}
 button.creditadd{width:48px;height:34px;padding:0}
 @media (max-width:760px) and (orientation:portrait){
  html,body{width:100%;height:100%;min-height:0;overflow:hidden}
@@ -593,7 +595,7 @@ const $=id=>document.getElementById(id),rand=n=>Math.floor(Math.random()*n),
 shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 /* ===== 調整パラメータ（実機非公開のため推定値） ===== */
 const P={returnRate:.12,yellowRate:.5,redRate:.5,ring:[.28,.36,.36],
- oddsUpChance:.06,featureChance:.03,rouletteChance:.07};
+ oddsUpChance:.06,featureChance:.03,rouletteChance:.07,rideFeatureChance:.04};
 /* オッズ階段: 10〜300を10刻みで上昇。白色オッズは階段途中のマス（位置は推定） */
 const WHITE_SLOTS={50:2,150:6,290:16};
 const LINES=[];
@@ -615,7 +617,7 @@ let bet=0,odds=10,whiteMult=0,oddsUp=1,roulette='',features=[],deadFeatures=new 
 let bonusQueue=0,bonusChain=0,bonusStage=0,colorStage=0,colorBet=0,colorWin=0,resetBonusCard=false;
 let rideBet=0,rideOdds=1.5,rideAvailable=false,rideWin=0,noRideNext=false,rideBlocked=false;
 let returnCount=0,rotationTimer=null,rotationSeconds=0,ballTimer=null,history=[],rotatingCells=new Set();
-let mood=1,rideCycleTimer=null;
+let mood=1,rideCycleTimer=null,rideFeatureFlash='',rideFeatureRolled=new Set();
 let previewZone=null,previewLineCells=new Set(),rotateCount=0,hoverPreview=false,lastPointerType='touch';
 const ZONE_COLORS=['#ff526c','#55eaff','#65efb1','#ffd66e'];
 /* ===== AUDIO: SE + BGM (Web Audio合成、音源ファイルなし) =====
@@ -744,6 +746,40 @@ function featureEvent(){
  }
  stepOdds();return 'ODDS UP';
 }
+/* ライド中の追加フィーチャー点灯（よしの記憶による推定仕様△。実機資料では「追加フィーチャー一切なし」○のためクローン独自）
+   球ごとに低確率で1系統が点灯/昇格。ODDS UP系はライド配当と二重になるため除外し、W/T-NUMBERSのみ対象。 */
+function rideFeatureEvent(){
+ let pool=['move','slash','corner','green','wt','red'];
+ for(let g of shuffle(pool)){
+  if(g==='move'){if(!features.some(x=>groups.move.includes(x)))return gainFeature(groups.move[rand(2)]);continue}
+  if(g==='slash'||g==='corner'){let[lo,hi]=groups[g];
+   if(!features.includes(lo)&&!features.includes(hi))return gainFeature(lo);
+   if(features.includes(lo)){features[features.indexOf(lo)]=hi;return lo+' → '+hi}
+   continue}
+  if(g==='wt'){if(!features.includes('W-NUMBERS')&&!features.includes('T-NUMBERS'))return gainFeature('W-NUMBERS');
+   if(features.includes('W-NUMBERS')){features[features.indexOf('W-NUMBERS')]='T-NUMBERS';return 'W-NUMBERS → T-NUMBERS'}
+   continue}
+  let cur=series[g].find(([lo,hi])=>features.includes(lo)||features.includes(hi));
+  if(!cur)return gainFeature(series[g][rand(2)][0]);
+  if(features.includes(cur[0])){features[features.indexOf(cur[0])]=cur[1];
+   if(cur[1]==='HYPER LINE')addSuperLineFeature(true);
+   return cur[0]+' → '+cur[1]}
+ }
+ return '';
+}
+function maybeRideFeature(slot,force){
+ if(mode!=='ride')return '';
+ if(!force){if(rideFeatureRolled.has(slot))return '';rideFeatureRolled.add(slot);
+  if(Math.random()>=P.rideFeatureChance)return ''}
+ let msg=rideFeatureEvent();if(!msg)return '';
+ rideFeatureFlash=msg.split(' ').pop();
+ renderFeatures();renderCards();
+ toast('★ RIDE FEATURE '+msg+'！');say('ライド中にフィーチャー追加点灯！ '+msg);
+ beep(880,.14);setTimeout(()=>beep(1175,.14),130);setTimeout(()=>beep(1568,.22),260);
+ setTimeout(()=>{rideFeatureFlash='';renderFeatures()},2000);
+ return msg;
+}
+window.__forceRideFeature=()=>maybeRideFeature(0,true);
 function lotteryPerMedal(){
  /* 白色マスで配当(BET×倍率)が階段値未満なら、次BETで必ず1段上がる（実機仕様） */
  if(whiteMult&&bet*whiteMult<odds){stepOdds();return 'ODDS UP → '+(whiteMult?'WHITE BET×'+whiteMult:odds)}
@@ -879,7 +915,8 @@ function animate(n,color){let b=$('ball'),g=pocketGeo(n);
  void b.offsetWidth;b.classList.add('fly')}
 function draw(){
  if(phase!=='draw')return;
- let slot=draws.length,color=colorFor(slot),n=pick();
+ let slot=draws.length;maybeRideFeature(slot);
+ let color=colorFor(slot),n=pick();
  $('ballphase').textContent=color;$('drawresult').textContent='BALL '+(slot+1)+' / 5';
  $('ballcount').textContent='BALL '+(slot+1)+' / 5　RETURN '+returnCount;
  animate(n,color);beep(color==='RED'?330:color==='YELLOW'?580:470);
@@ -970,7 +1007,7 @@ function finish(){
  wins.forEach(w=>total+=payout(w.len)*oddsUp*w.mult);
  let corners=[0,4,20,24].every(i=>marks.has(mainCard[i]));
  if(corners&&(features.includes('4 CORNER')||features.includes('HI-RATE 4 CORNER'))){
-  let cp=baseOdds()*(features.includes('HI-RATE 4 CORNER')?6:3);
+  let cp=(mode==='ride'?rideBet*rideOdds:baseOdds())*(features.includes('HI-RATE 4 CORNER')?6:3);
   if(roulette==='SUPER')cp*=3;if(roulette==='HYPER')cp*=8;
   total+=cp*oddsUp;
  }
@@ -1015,7 +1052,7 @@ function lock(){
 function rideStart(){
  if(phase!=='bet'||mode!=='normal'||!rideAvailable||rideBlocked||bonusQueue>0)return;
  mode='ride';rideBet=Math.min(rideWin,1000);credits-=rideBet;bet=rideBet;
- rideOdds=1.5;features=[];deadFeatures.clear();
+ rideOdds=1.5;features=[];deadFeatures.clear();rideFeatureRolled.clear();rideFeatureFlash='';
  clearInterval(rideCycleTimer);let ri=0;
  rideCycleTimer=setInterval(()=>{ri=(ri+1)%4;rideOdds=[1.5,2,3,5][ri];renderOdds();
   $('oddsdisp').textContent='RIDE ROULETTE ×'+rideOdds+'（LOCKで止める）'},130);
@@ -1056,7 +1093,7 @@ function drawSuperLines(){
 }
 window.addEventListener('resize',()=>requestAnimationFrame(drawSuperLines));
 function renderFeatures(){
- $('features').innerHTML=featureNames.map(n=>'<div class="feature '+(features.includes(n)?'on ':'')+(deadFeatures.has(n)?'dead':'')+'"><span>'+n+'</span><em>'+(deadFeatures.has(n)?'×':features.includes(n)?'●':'○')+'</em></div>').join('');
+ $('features').innerHTML=featureNames.map(n=>'<div class="feature '+(features.includes(n)?'on ':'')+(deadFeatures.has(n)?'dead ':'')+(n===rideFeatureFlash?'justgot':'')+'"><span>'+n+'</span><em>'+(deadFeatures.has(n)?'×':features.includes(n)?'●':'○')+'</em></div>').join('');
  $('featuremsg').textContent='✦SUPER LINE '+superLines.length+'本（'+superLines.map(s=>'×'+s.mult).join('・')+'） / '+(roulette?'ROULETTE '+roulette+' / ':'')
   +(mode==='ride'?('RIDE ×'+rideOdds):('ODDS '+(whiteMult?'BET×'+whiteMult:odds)+' '+oddsColorName()))
   +' / '+(features.join(' · ')||'NO FEATURE');
@@ -1125,7 +1162,7 @@ $('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♫':'♪';to
  if(sound){ensureAudio();if(bgmGain)bgmGain.gain.setTargetAtTime(.16,audioCtx.currentTime,.05);startBGM()}
  else{stopBGM();if(bgmGain&&audioCtx)bgmGain.gain.setTargetAtTime(0,audioCtx.currentTime,.03)}};
 $('help').onclick=()=>{$('modalTitle').textContent='HOW TO PLAY';
- $('modalText').textContent='+10でエントリー（最低10枚）。BETするたびにオッズとFEATUREが抽選され、オッズが3スポット配当になる。緑3球→黄/緑→赤/緑、RETURNは色も番号も再抽選。3球確定後20秒間ZONE操作（残り10秒で警告）（画面下の大きなA〜Dボタン。タップでプレビュー、もう一度タップで回転。回数は無制限）。3スポット以上の連続が配当。金色などの線で表示されるスーパーライン（毎ゲーム2本）上で成立すると配当2倍、SUPER LINEフィーチャーで4本、HYPER LINEで4本すべて3倍。ビンゴを成立させた3〜5球目の番号がBONUS CARDに反映され、5並びで次ゲーム無料ボーナス。ライドは通常ゲームの獲得メダルを全BET。';
+ $('modalText').textContent='+10でエントリー（最低10枚）。BETするたびにオッズとFEATUREが抽選され、オッズが3スポット配当になる。緑3球→黄/緑→赤/緑、RETURNは色も番号も再抽選。3球確定後20秒間ZONE操作（残り10秒で警告）（画面下の大きなA〜Dボタン。タップでプレビュー、もう一度タップで回転。回数は無制限）。3スポット以上の連続が配当。金色などの線で表示されるスーパーライン（毎ゲーム2本）上で成立すると配当2倍、SUPER LINEフィーチャーで4本、HYPER LINEで4本すべて3倍。ビンゴを成立させた3〜5球目の番号がBONUS CARDに反映され、5並びで次ゲーム無料ボーナス。ライドは通常ゲームの獲得メダルを全BET。ライド中は球ごとに低確率でフィーチャーが追加点灯することがある。';
  $('overlay').classList.add('show')};
 document.querySelectorAll('.zonebtn,.rzonebtn').forEach(b=>{let z=Number(b.dataset.zone);
  b.addEventListener('pointerdown',e=>lastPointerType=e.pointerType||'touch');
