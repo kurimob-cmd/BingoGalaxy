@@ -555,7 +555,7 @@ const $=id=>document.getElementById(id),rand=n=>Math.floor(Math.random()*n),
 shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 /* ===== 調整パラメータ（実機非公開のため推定値） ===== */
 const P={returnRate:.12,yellowRate:.5,redRate:.5,ring:[.28,.36,.36],
- oddsUpChance:.22,featureChance:.06,rouletteChance:.07};
+ oddsUpChance:.06,featureChance:.03,rouletteChance:.07};
 /* オッズ階段: 10〜300を10刻みで上昇。白色オッズは階段途中のマス（位置は推定） */
 const WHITE_SLOTS={50:2,150:6,290:16};
 const LINES=[];
