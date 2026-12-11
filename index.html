@@ -608,7 +608,97 @@ let returnCount=0,rotationTimer=null,rotationSeconds=0,ballTimer=null,history=[]
 let mood=1,rideCycleTimer=null;
 let previewZone=null,previewLineCells=new Set(),rotateCount=0,hoverPreview=false,lastPointerType='touch';
 const ZONE_COLORS=['#ff526c','#55eaff','#65efb1','#ffd66e'];
-function beep(f=440,d=.12){if(!sound)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;g.gain.setValueAtTime(.04,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.start();o.stop(c.currentTime+d)}catch(e){}}
+/* ===== AUDIO: SE + BGM (Web Audio合成、音源ファイルなし) =====
+   旧SEはゲイン0.04で小さすぎたため、共有AudioContext＋マスターコンプレッサー経由にし
+   SEピーク約0.35（約+19dB）、BGMは約0.16のバスでSEを邪魔しない音量にした。 */
+let audioCtx=null,masterGain=null,seGain=null,bgmGain=null,noiseBuf=null;
+let bgmTimer=null,bgmStep=0,bgmNextTime=0;
+function ensureAudio(){
+ if(audioCtx){if(audioCtx.state==='suspended'&&sound)audioCtx.resume();return audioCtx}
+ try{
+  audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  let comp=audioCtx.createDynamicsCompressor();
+  comp.threshold.value=-14;comp.knee.value=24;comp.ratio.value=6;comp.attack.value=.003;comp.release.value=.18;
+  masterGain=audioCtx.createGain();masterGain.gain.value=.95;
+  masterGain.connect(comp);comp.connect(audioCtx.destination);
+  seGain=audioCtx.createGain();seGain.gain.value=1;seGain.connect(masterGain);
+  bgmGain=audioCtx.createGain();bgmGain.gain.value=sound?.16:0;bgmGain.connect(masterGain);
+  noiseBuf=audioCtx.createBuffer(1,audioCtx.sampleRate*.5,audioCtx.sampleRate);
+  let ch=noiseBuf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;
+ }catch(e){audioCtx=null}
+ return audioCtx;
+}
+function beep(f=440,d=.12){
+ if(!sound||!ensureAudio())return;
+ try{
+  let c=audioCtx,t=c.currentTime;
+  let o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),g2=c.createGain();
+  o.type='square';o.frequency.value=f;
+  o2.type='triangle';o2.frequency.value=f*2;g2.gain.value=.35;
+  g.gain.setValueAtTime(.34,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g);o2.connect(g2);g2.connect(g);g.connect(seGain);
+  o.start(t);o2.start(t);o.stop(t+d+.02);o2.stop(t+d+.02);
+ }catch(e){}
+}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+/* コード進行（ルートMIDI＋コードトーン）: 通常 C-Am-F-G / ボーナス F-G-Am-Am（明るく前向き） */
+const BGM_PROG={
+ normal:[{root:36,tones:[60,64,67]},{root:33,tones:[57,60,64]},{root:41,tones:[53,57,60]},{root:43,tones:[55,59,62]}],
+ bonus:[{root:41,tones:[53,57,60]},{root:43,tones:[55,59,62]},{root:45,tones:[57,60,64]},{root:45,tones:[57,60,64]}]
+};
+const ARP_PAT=[0,1,2,1,0,2,1,2,0,1,2,1,2,1,0,1];
+function bgmNote(freq,t,dur,type,vol,dest){
+ let o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ o.type=type;o.frequency.value=freq;
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+ o.connect(g);g.connect(dest||bgmGain);o.start(t);o.stop(t+dur+.02);
+}
+function bgmNoise(t,dur,vol,filterType,freq){
+ let src=audioCtx.createBufferSource();src.buffer=noiseBuf;src.loop=true;
+ let fl=audioCtx.createBiquadFilter();fl.type=filterType;fl.frequency.value=freq;
+ let g=audioCtx.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+ src.connect(fl);fl.connect(g);g.connect(bgmGain);src.start(t);src.stop(t+dur+.02);
+}
+function bgmKick(t){
+ let o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);
+ g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);
+ o.connect(g);g.connect(bgmGain);o.start(t);o.stop(t+.16);
+}
+function scheduleStep(step,t){
+ let bonus=(mode==='bonus'),ride=(mode==='ride');
+ let intense=bonus||ride||phase==='draw'||phase==='rotate';
+ let bar=Math.floor(step/16)%4,s16=step%16;
+ let chord=(bonus?BGM_PROG.bonus:BGM_PROG.normal)[bar];
+ if(s16===0){ /* パッド（小節頭、ローパスで柔らかく） */
+  let fl=audioCtx.createBiquadFilter();fl.type='lowpass';fl.frequency.value=bonus?1600:1100;fl.connect(bgmGain);
+  chord.tones.forEach(m=>{bgmNote(mf(m),t,1.9,'sawtooth',.045,fl);bgmNote(mf(m)*1.003,t,1.9,'sawtooth',.03,fl)});
+ }
+ if(s16%2===0)bgmNote(mf(chord.root+12+(s16%8===6?12:0)),t,.16,'triangle',.34); /* ベース8分 */
+ let arpTone=chord.tones[ARP_PAT[s16]]+12+(s16>=12?12:0);
+ if(intense||s16%2===0)bgmNote(mf(arpTone),t,.11,'square',intense?.13:.10); /* アルペジオ */
+ if(s16===0||s16===8||(intense&&s16===10))bgmKick(t);
+ if(s16===4||s16===12)bgmNoise(t,.09,intense?.22:.13,'bandpass',1800); /* スネア */
+ if(s16%4===2||intense)bgmNoise(t,.03,s16%4===2?.10:.045,'highpass',7000); /* ハット */
+}
+function bgmScheduler(){
+ if(!audioCtx||!sound)return;
+ let bpm=(mode==='bonus')?148:(mode==='ride')?140:132;
+ let spb=60/bpm/4; /* 16分音符 */
+ while(bgmNextTime<audioCtx.currentTime+.18){
+  scheduleStep(bgmStep,bgmNextTime);
+  bgmStep++;bgmNextTime+=spb;
+ }
+}
+function startBGM(){
+ if(!sound||!ensureAudio()||bgmTimer)return;
+ if(audioCtx.state==='suspended')audioCtx.resume();
+ bgmStep=0;bgmNextTime=audioCtx.currentTime+.06;
+ bgmTimer=setInterval(bgmScheduler,40);bgmScheduler();
+}
+function stopBGM(){if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}}
+document.addEventListener('pointerdown',()=>{if(sound)startBGM()},{once:false});
+window.__bgAudio=()=>({ctx:audioCtx&&audioCtx.state,bgm:!!bgmTimer,step:bgmStep,gain:bgmGain&&bgmGain.gain.value,mode,sound,bet});
 function say(t){$('message').textContent=t}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),1700)}
 function card(){return shuffle(Array.from({length:25},(_,i)=>i+1))}
@@ -988,7 +1078,9 @@ $('addbet').onclick=()=>betMedals(1);
 $('add100').onclick=()=>betMedals(10);
 $('creditadd').onclick=()=>{credits+=100;update();toast('練習用メダル +100')};
 $('ride').onclick=rideStart;
-$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♫':'♪';toast(sound?'SOUND ON':'SOUND OFF')};
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♫':'♪';toast(sound?'SOUND ON':'SOUND OFF');
+ if(sound){ensureAudio();if(bgmGain)bgmGain.gain.setTargetAtTime(.16,audioCtx.currentTime,.05);startBGM()}
+ else{stopBGM();if(bgmGain&&audioCtx)bgmGain.gain.setTargetAtTime(0,audioCtx.currentTime,.03)}};
 $('help').onclick=()=>{$('modalTitle').textContent='HOW TO PLAY';
  $('modalText').textContent='+10でエントリー（最低10枚）。BETするたびにオッズとFEATUREが抽選され、オッズが3スポット配当になる。緑3球→黄/緑→赤/緑、RETURNは色も番号も再抽選。3球確定後20秒間ZONE操作（残り10秒で警告）（画面下の大きなA〜Dボタン。タップでプレビュー、もう一度タップで回転。回数は無制限）。3スポット以上の連続が配当、スーパーラインは2倍。ビンゴを成立させた3〜5球目の番号がBONUS CARDに反映され、5並びで次ゲーム無料ボーナス。ライドは通常ゲームの獲得メダルを全BET。';
  $('overlay').classList.add('show')};
