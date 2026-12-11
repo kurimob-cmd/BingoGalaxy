@@ -571,7 +571,7 @@ body.bonusmode .cabinet{border-color:#c47a2a;background:linear-gradient(180deg,#
 #superlines line{stroke-linecap:round}
 #superlines line.sl-under{opacity:.22}
 #superlines line.sl-main{opacity:.45}
-#superlines .sl-label{font:900 11px Orbitron;paint-order:stroke;stroke:#08142d;stroke-width:3px}
+#superlines .sl-label{font:900 9px Orbitron;paint-order:stroke;stroke:#08142d;stroke-width:2px}
 .spot.superline{border-color:#ffd66e;border-width:2px;box-shadow:inset 0 0 0 2px #ffd66e88,0 0 8px #ffd66e66}
 .spot.superline:before{content:"✦";top:0;right:2px;font-size:11px;color:#8a5a00;text-shadow:0 0 3px #fff}
 .superlegend{font:700 9px 'Noto Sans JP';color:#ffe28b;text-align:center;margin-top:4px;line-height:1.4}
@@ -1077,17 +1077,20 @@ function drawSuperLines(){
  let h='';
  superLines.forEach((sl,k)=>{
   let a=cells[sl.ids[0]].getBoundingClientRect(),b=cells[sl.ids[4]].getBoundingClientRect();
-  let x1=a.left-sr.left+a.width/2,y1=a.top-sr.top+a.height/2;
-  let x2=b.left-sr.left+b.width/2,y2=b.top-sr.top+b.height/2;
+  let cx1=a.left-sr.left+a.width/2,cy1=a.top-sr.top+a.height/2;
+  let cx2=b.left-sr.left+b.width/2,cy2=b.top-sr.top+b.height/2;
+  let x1=cx1,y1=cy1,x2=cx2,y2=cy2;
   /* 端のマスの中心までだと数字に重なるので、少し内側で止める */
   let dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,trim=Math.min(a.width,a.height)*.30;
   x1+=dx/len*trim;y1+=dy/len*trim;x2-=dx/len*trim;y2-=dy/len*trim;
   let col=SUPER_COLORS[k%4],w=sl.mult>=3?7:5;
   h+='<line class="sl-under" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#08142d" stroke-width="'+(w+3)+'"/>';
   h+='<line class="sl-main" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="'+w+'"/>';
-  let mx=(x1+x2)/2,my=(y1+y2)/2;
-  h+='<circle cx="'+mx+'" cy="'+my+'" r="11" fill="#08142d" stroke="'+col+'" stroke-width="2.5"/>';
-  h+='<text class="sl-label" x="'+mx+'" y="'+(my+4)+'" text-anchor="middle" fill="'+col+'">×'+sl.mult+'</text>';
+  /* バッジは数字を隠さないよう、ライン始点マスの外側の縁（横=左辺中央／縦=上辺中央／斜め=外側の角）に置く。
+     始点は必ず最上行か最左列なので、バッジはカード外側にはみ出し、どの数字にも重ならない */
+  let bx=cx1-Math.sign(cx2-cx1)*(a.width/2+2),by=cy1-Math.sign(cy2-cy1)*(a.height/2+2);
+  h+='<circle cx="'+bx+'" cy="'+by+'" r="7.5" fill="#08142d" fill-opacity=".88" stroke="'+col+'" stroke-width="2"/>';
+  h+='<text class="sl-label" x="'+bx+'" y="'+(by+3)+'" text-anchor="middle" fill="'+col+'">×'+sl.mult+'</text>';
  });
  svg.innerHTML=h;
  let lg=$('superlegend');
