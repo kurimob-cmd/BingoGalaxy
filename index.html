@@ -535,16 +535,41 @@ footer{grid-area:footer}
  .historyrow{grid-template-columns:40px 1fr auto}
 }
 @media(min-width:761px){.oddsgrid{align-content:start}.oddsgrid span{padding:12px 0;font-size:13px}}
+
+/* ===== ZONE rotation UI: big buttons + preview + rotate bar ===== */
+.zonebtn{min-height:44px;font-size:13px;border-color:var(--zc,#56749a);border-width:2px}
+.zonebtn span{font-size:8px}
+.spot.preview{outline:3px solid var(--zc);outline-offset:-3px;z-index:2}
+.spot.preview-line{box-shadow:inset 0 0 0 3px #65efb1,0 0 16px #65efb1}
+.spot .parrow{position:absolute;right:1px;top:1px;z-index:3;width:16px;height:16px;display:grid;place-items:center;border-radius:50%;background:var(--zc,#fff);color:#08142d;font-size:11px;font-weight:900;box-shadow:0 1px 3px #000a}
+.spot .incoming{position:absolute;left:1px;bottom:1px;z-index:3;background:#000d;color:#fff;border:1px solid var(--zc,#fff);border-radius:4px;font:700 8px Orbitron;padding:0 2px;line-height:1.4;white-space:nowrap}
+.rotatebar{position:fixed;left:0;right:0;bottom:0;z-index:18;display:none;flex-direction:column;gap:5px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#1d345af5,#08142dfa);border-top:2px solid var(--gold);box-shadow:0 -6px 24px #000c}
+.rotatebar.show{display:flex}
+.rb-guide{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;font-size:14px;color:#ffe28b}
+@keyframes rbPulse{0%,100%{opacity:1}50%{opacity:.5}}
+.rb-title{animation:rbPulse 1.2s infinite}
+.rb-timer{font:900 20px Orbitron;color:#fff;background:#9c2440;border-radius:8px;padding:2px 10px;min-width:76px;text-align:center}
+.rb-bar{height:6px;background:#243a5c;border-radius:3px;overflow:hidden}
+.rb-bar i{display:block;height:100%;background:linear-gradient(90deg,#65efb1,#ffd66e,#ff526c);transition:width 1s linear}
+.rb-info{min-height:17px;font-size:11px;color:#dbeaff;text-align:center;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb-btns{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:6px}
+.rzonebtn{min-height:60px;border-radius:10px;border:3px solid var(--zc);background:#0b1830;color:#fff;font:900 20px Orbitron;cursor:pointer;padding:4px 2px}
+.rzonebtn span{display:block;font:700 10px 'Noto Sans JP';color:#cfe2ff;margin-top:1px}
+.rzonebtn.selected{background:var(--zc);color:#08142d;box-shadow:0 0 18px var(--zc)}
+.rzonebtn.selected span{color:#08142d}
+.rb-go{min-height:60px;border:0;border-radius:10px;padding:4px 10px;background:linear-gradient(180deg,#ffdf7d,#e68a24);color:#3b1b05;font:900 13px Orbitron;cursor:pointer}
+@media(min-width:761px){.rotatebar{left:50%;right:auto;transform:translateX(-50%);width:min(660px,96vw);border:2px solid var(--gold);border-bottom:0;border-radius:14px 14px 0 0}}
 </style></head>
 <body><main class="machine">
 <header class="marquee"><div class="title">BINGO <span>GALAXY</span></div><div class="subtitle">COSMIC MEDAL CHALLENGE</div></header>
 <div class="statusbar"><div class="credits"><div class="medalbox"><small>MEDAL CREDIT</small><strong id="credits">500</strong></div><div class="medalbox"><small>LAST WIN</small><strong id="lastwin">0</strong></div><button class="mini creditadd" id="creditadd" title="練習用メダルを100枚追加">+100</button></div><div class="roundinfo">ROUND <b id="round">00</b><br><span id="phase">BET TIME</span></div></div>
-<section class="cabinet quad q-card"><div class="sectionhead"><b>MAIN BINGO CARD</b><span class="tag" id="cardtag">YOUR CARD</span></div><div class="cardwrap"><div class="numbers" id="maincard"></div></div><div class="boardtools"><button class="zonebtn" data-zone="0">A <span>左上ZONE</span></button><button class="zonebtn" data-zone="1">B <span>右上ZONE</span></button><button class="zonebtn" data-zone="2">C <span>左下ZONE</span></button><button class="zonebtn" data-zone="3">D <span>右下ZONE</span></button></div></section>
+<section class="cabinet quad q-card"><div class="sectionhead"><b>MAIN BINGO CARD</b><span class="tag" id="cardtag">YOUR CARD</span></div><div class="cardwrap"><div class="numbers" id="maincard"></div></div><div class="boardtools"><button class="zonebtn" data-zone="0" style="--zc:#ff526c">A ↻<span>左上ZONE</span></button><button class="zonebtn" data-zone="1" style="--zc:#55eaff">B ↻<span>右上ZONE</span></button><button class="zonebtn" data-zone="2" style="--zc:#65efb1">C ↻<span>左下ZONE</span></button><button class="zonebtn" data-zone="3" style="--zc:#ffd66e">D ↻<span>右下ZONE</span></button></div></section>
 <section class="cabinet quad q-odds"><div class="sectionhead"><b>ODDS TABLE</b><span class="tag" id="oddstag">ODDS 10</span></div><div class="oddsgrid" id="oddsgrid"></div><div class="oddspay" id="oddspay"></div></section>
 <section class="cabinet quad q-draws"><div class="sectionhead"><b>WINNING NUMBERS</b><span class="tag">当選番号</span></div><div class="curdraws" id="curdraws"></div><div id="history" class="history"></div><div class="bonusmini"><div class="sectionhead"><b>BONUS CARD</b><span class="tag" id="bonusstatus">STANDBY</span></div><div class="bonusgrid" id="bonuscard"></div><div class="payout" id="bonusinfo"></div></div></section>
 <section class="cabinet quad q-feature"><div class="sectionhead"><b>FEATURE</b><span class="tag">ACTIVE LIGHTS</span></div><div class="features" id="features"></div><div class="message" id="featuremsg"></div></section>
 <div class="message" id="message">+10でエントリー。BETするたびオッズとFEATUREが抽選！</div>
 <div class="controlbar"><div class="cb-bet"><small>BET (ENTRY 10)</small><strong id="bet">0</strong><small id="oddsdisp">ODDS 10</small></div><button class="mini cb-btn" id="addbet" title="1枚BET">+1</button><button class="mini cb-btn" id="add100" title="10枚BET">+10</button><button class="start" id="start">LOCK BET &amp; DRAW</button><button class="ridebtn" id="ride" disabled>★ RIDE</button><button class="mini cb-btn" id="sound">♫</button><button class="mini cb-btn" id="help">?</button></div>
+<div class="rotatebar" id="rotatebar"><div class="rb-guide"><span class="rb-title">🔄 ZONEを回してラインを狙え！</span><span class="rb-timer" id="rbtimer">10s</span></div><div class="rb-bar"><i id="rbbar" style="width:100%"></i></div><div class="rb-info" id="rbinfo">タップでプレビュー、もう一度タップで回転</div><div class="rb-btns"><button class="rzonebtn" data-zone="0" style="--zc:#ff526c">A ↻<span>左上</span></button><button class="rzonebtn" data-zone="1" style="--zc:#55eaff">B ↻<span>右上</span></button><button class="rzonebtn" data-zone="2" style="--zc:#65efb1">C ↻<span>左下</span></button><button class="rzonebtn" data-zone="3" style="--zc:#ffd66e">D ↻<span>右下</span></button><button class="rb-go" id="rbgo">4球目へ ▶</button></div></div>
 <footer>SEGA-STYLE MEDAL BINGO SIMULATOR · FAN-MADE BROWSER GAME</footer></main>
 <div class="wheelpop" id="wheelpop"><section class="cabinet drawpanel"><div class="sectionhead"><b>COSMIC BALL LOTTERY</b><span class="tag" id="ballphase">READY</span></div><div class="wheel" id="wheel"><div class="hub">BG</div><div class="ball" id="ball"></div></div><div class="drawresult" id="drawresult">READY FOR LAUNCH</div><div class="ballcount" id="ballcount">BALL 0 / 5</div><div class="drawlog" id="drawlog"><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></div></section></div>
 <div class="toast" id="toast"></div><div class="overlay" id="overlay"><div class="modal"><h2 id="modalTitle">BINGO!</h2><p id="modalText"></p><button id="modalok">CONTINUE</button></div></div>
@@ -577,6 +602,8 @@ let bet=0,odds=10,whiteMult=0,oddsUp=1,roulette='',features=[],deadFeatures=new 
 let bonusQueue=0,bonusChain=0,bonusStage=0,colorStage=0,colorBet=0,colorWin=0,resetBonusCard=false;
 let rideBet=0,rideOdds=1.5,rideAvailable=false,rideWin=0,noRideNext=false,rideBlocked=false;
 let returnCount=0,rotationTimer=null,rotationSeconds=0,ballTimer=null,history=[],rotatingCells=new Set();
+let previewZone=null,previewLineCells=new Set(),rotateCount=0,hoverPreview=false,lastPointerType='touch';
+const ZONE_COLORS=['#ff526c','#55eaff','#65efb1','#ffd66e'];
 function beep(f=440,d=.12){if(!sound)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;g.gain.setValueAtTime(.04,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.start();o.stop(c.currentTime+d)}catch(e){}}
 function say(t){$('message').textContent=t}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),1700)}
@@ -637,7 +664,7 @@ function setupGame(){
  if(resetBonusCard){bonusCard=card();bonusMarks.clear();bonusLinesCounted=0;resetBonusCard=false}
  mode=bonusQueue>0?'bonus':'normal';
  rideBlocked=noRideNext;noRideNext=false;
- round++;draws=[];marks.clear();returnCount=0;oddsUp=1;roulette='';deadFeatures.clear();
+ round++;draws=[];marks.clear();returnCount=0;oddsUp=1;roulette='';deadFeatures.clear();previewZone=null;previewLineCells=new Set();rotateCount=0;
  mainCard=card();bet=0;whiteMult=0;superLines=pickSuperLines(2,2,[]);
  if(mode==='bonus'){
   bonusChain++;bonusQueue--;bonusStage=bonusChain>=2?2:1;
@@ -759,16 +786,18 @@ function draw(){
   let wait=(slot===2||slot===3)?waitingNumbers():[];
   $('featuremsg').textContent=color+' BALL → '+n+(trig?' / BONUS TRIGGER':'')+(wait.length?' / 待ち: '+wait.join(','):'');
   say(color+' BALL '+n+' IN！'+(trig?' MAIN BINGO TRIGGER':''));
-  if(slot===2){phase='rotate';showWheel(false);rotationSeconds=10;update();
+  if(slot===2){phase='rotate';showWheel(false);rotationSeconds=10;rotateCount=0;previewZone=null;previewLineCells=new Set();
+   $('rbinfo').textContent=defaultRbInfo();updateRotateTimer();update();
+   say('🔄 ZONEを回してラインを狙え！残り10秒');
    $('drawresult').textContent='ZONE ROTATION 10s';
-   rotationTimer=setInterval(()=>{rotationSeconds--;
+   rotationTimer=setInterval(()=>{rotationSeconds--;updateRotateTimer();
     $('drawresult').textContent='ZONE ROTATION '+rotationSeconds+'s';
     if(rotationSeconds<=0)lockFourth()},1000);return}
   if(slot===4){ballTimer=setTimeout(finish,800);return}
   ballTimer=setTimeout(draw,800);
  },1000);
 }
-function lockFourth(){if(phase!=='rotate')return;clearInterval(rotationTimer);phase='draw';update();showWheel(true);
+function lockFourth(){if(phase!=='rotate')return;clearInterval(rotationTimer);previewZone=null;previewLineCells=new Set();phase='draw';renderCards();update();showWheel(true);
  say('ZONE操作終了。4球目を発射！');draw()}
 function zones(z){
  let std=[[0,1,6,5],[3,4,9,8],[15,16,21,20],[18,19,24,23]],
@@ -776,13 +805,48 @@ function zones(z){
   five=[[0,1,6,5,10],[2,3,4,9,8],[15,16,21,22,20],[14,19,24,23,18]];
  return features.includes('5-SPOTS')?five[z]:features.includes('4-DIAMOND')?dia[z]:std[z];
 }
+function defaultRbInfo(){return 'タップでプレビュー（矢印=移動方向・次○=入る数字）、もう一度で回転'}
+function updateRotateTimer(){$('rbtimer').textContent='残り '+rotationSeconds+'s';$('rbbar').style.width=(rotationSeconds*10)+'%'}
+function lineStatusText(wins,waits){return (wins.length?wins.map(w=>w.len+'スポット'+(w.mult>1?'×'+w.mult:'')).join('/')+' 成立中！':'ラインなし')+' / 待ち: '+(waits.length?waits.join(','):'なし')}
+function simulateRotate(z){
+ let p=zones(z),v=p.map(i=>mainCard[i]),saved=mainCard.slice();
+ p.forEach((x,i)=>mainCard[p[(i+1)%p.length]]=v[i]);
+ let wins=lineWins(),waits=waitingNumbers(),cells=new Set();
+ wins.forEach(w=>w.positions.forEach(i=>cells.add(i)));
+ mainCard=saved;return{wins,waits,cells};
+}
+function markSelectedZone(){
+ document.querySelectorAll('.rzonebtn,.zonebtn').forEach(b=>b.classList.toggle('selected',previewZone!==null&&Number(b.dataset.zone)===previewZone));
+}
+function setPreview(z,hover){
+ if(phase!=='rotate')return;
+ previewZone=z;hoverPreview=!!hover;
+ let sim=simulateRotate(z);previewLineCells=sim.cells;
+ renderCards();markSelectedZone();
+ $('rbinfo').textContent='ZONE '+String.fromCharCode(65+z)+' 回転後: '+lineStatusText(sim.wins,sim.waits)+' → もう一度タップで回転';
+}
+function clearPreview(){
+ previewZone=null;previewLineCells=new Set();hoverPreview=false;
+ renderCards();markSelectedZone();
+}
 function rotate(z){
  if(!['draw','rotate'].includes(phase)||(phase==='draw'&&draws.length>=3))return;
  let p=zones(z),v=p.map(i=>mainCard[i]);
  p.forEach((x,i)=>mainCard[p[(i+1)%p.length]]=v[i]);
- rotatingCells=new Set(p);renderCards();
+ previewZone=null;previewLineCells=new Set();hoverPreview=false;
+ rotatingCells=new Set(p);renderCards();markSelectedZone();
  clearTimeout(rotate.anim);rotate.anim=setTimeout(()=>{rotatingCells.clear();renderCards()},680);
- beep(700);say('ZONE '+String.fromCharCode(65+z)+' ROTATE！');
+ beep(700);
+ if(phase==='rotate'){
+  rotateCount++;
+  let wins=lineWins(),waits=waitingNumbers();
+  $('rbinfo').textContent='ZONE '+String.fromCharCode(65+z)+' 回転！（'+rotateCount+'回目）現在: '+lineStatusText(wins,waits)+' / 残り'+rotationSeconds+'秒';
+  say('ZONE '+String.fromCharCode(65+z)+' ROTATE！'+(wins.length?'ライン成立中！':'待ち: '+(waits.join(',')||'なし')));
+ }else say('ZONE '+String.fromCharCode(65+z)+' ROTATE！');
+}
+function zoneTap(z){
+ if(phase!=='rotate'||lastPointerType==='mouse'){rotate(z);return}
+ if(previewZone===z&&!hoverPreview)rotate(z);else setPreview(z,false);
 }
 function payout(len){
  let base=baseOdds(),five=(!whiteMult&&odds===300)?10:8;
@@ -857,7 +921,14 @@ function renderFeatures(){
 function renderCards(){
  let superCells=new Set();superLines.forEach(s=>s.ids.forEach(i=>superCells.add(i)));
  $('cardtag').textContent=mode==='ride'?'RIDE / JACKPOT TARGETS':mode==='bonus'?(bonusStage>1?'SUPER STAGE':'BONUS GAME'):'YOUR CARD';
- $('maincard').innerHTML=mainCard.map((n,i)=>'<div class="spot '+(marks.has(n)?'hit ':'')+(superCells.has(i)?'superline ':'')+(rotatingCells.has(i)?'rotating ':'')+(mode==='ride'&&[2,22,10,14,12].includes(i)?'jackpot-target ':'')+(mode==='ride'&&i===12?'jackpot-center':'')+'">'+n+'</div>').join('');
+ let pv=previewZone!==null?zones(previewZone):null,pvMap={};
+ if(pv)pv.forEach((cell,j)=>{
+  let prev=pv[(j-1+pv.length)%pv.length],next=pv[(j+1)%pv.length];
+  let dx=(next%5)-(cell%5),dy=Math.floor(next/5)-Math.floor(cell/5);
+  let arrow={'1,0':'→','1,1':'↘','0,1':'↓','-1,1':'↙','-1,0':'←','-1,-1':'↖','0,-1':'↑','1,-1':'↗'}[dx+','+dy]||'↻';
+  pvMap[cell]={incoming:mainCard[prev],arrow};
+ });
+ $('maincard').innerHTML=mainCard.map((n,i)=>'<div class="spot '+(marks.has(n)?'hit ':'')+(superCells.has(i)?'superline ':'')+(rotatingCells.has(i)?'rotating ':'')+(pvMap[i]?'preview ':'')+(previewLineCells.has(i)?'preview-line ':'')+(mode==='ride'&&[2,22,10,14,12].includes(i)?'jackpot-target ':'')+(mode==='ride'&&i===12?'jackpot-center':'')+'"'+(pvMap[i]?' style="--zc:'+ZONE_COLORS[previewZone]+'"':'')+'>'+n+(pvMap[i]?'<span class="parrow">'+pvMap[i].arrow+'</span><span class="incoming">次'+pvMap[i].incoming+'</span>':'')+'</div>').join('');
  $('bonuscard').innerHTML=bonusCard.map(n=>'<span class="'+(bonusMarks.has(n)?'hit':'')+'">'+n+'</span>').join('');
  $('bonusstatus').textContent=bonusQueue>0?'BONUS ×'+bonusQueue:mode==='bonus'?(bonusStage>1?'SUPER STAGE':'BONUS GAME'):'COLLECTING';
  $('bonusinfo').textContent='TRIGGER '+bonusMarks.size+' / 25　LINES '+bonusLines()+(mode==='bonus'?'　COLOR BET '+colorBet+' WIN '+colorWin:'');
@@ -898,6 +969,8 @@ function update(){renderOdds();
  $('add100').disabled=phase!=='bet'||mode==='ride'||credits<1;
  $('ride').disabled=!(phase==='bet'&&mode==='normal'&&rideAvailable&&!rideBlocked&&bonusQueue===0);
  document.querySelectorAll('.zonebtn').forEach(b=>b.disabled=!['draw','rotate'].includes(phase)||(phase==='draw'&&draws.length>=3));
+ $('rotatebar').classList.toggle('show',phase==='rotate');
+ document.querySelector('.boardtools').style.display=phase==='rotate'?'none':'';
 }
 $('start').onclick=lock;
 $('addbet').onclick=()=>betMedals(1);
@@ -906,9 +979,15 @@ $('creditadd').onclick=()=>{credits+=100;update();toast('練習用メダル +100
 $('ride').onclick=rideStart;
 $('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♫':'♪';toast(sound?'SOUND ON':'SOUND OFF')};
 $('help').onclick=()=>{$('modalTitle').textContent='HOW TO PLAY';
- $('modalText').textContent='+10でエントリー（最低10枚）。BETするたびにオッズとFEATUREが抽選され、オッズが3スポット配当になる。緑3球→黄/緑→赤/緑、RETURNは色も番号も再抽選。3球確定後10秒間ZONE操作。3スポット以上の連続が配当、スーパーラインは2倍。ビンゴを成立させた3〜5球目の番号がBONUS CARDに反映され、5並びで次ゲーム無料ボーナス。ライドは通常ゲームの獲得メダルを全BET。';
+ $('modalText').textContent='+10でエントリー（最低10枚）。BETするたびにオッズとFEATUREが抽選され、オッズが3スポット配当になる。緑3球→黄/緑→赤/緑、RETURNは色も番号も再抽選。3球確定後10秒間ZONE操作（画面下の大きなA〜Dボタン。タップでプレビュー、もう一度タップで回転。回数は無制限）。3スポット以上の連続が配当、スーパーラインは2倍。ビンゴを成立させた3〜5球目の番号がBONUS CARDに反映され、5並びで次ゲーム無料ボーナス。ライドは通常ゲームの獲得メダルを全BET。';
  $('overlay').classList.add('show')};
-document.querySelectorAll('.zonebtn').forEach(b=>b.onclick=()=>rotate(Number(b.dataset.zone)));
+document.querySelectorAll('.zonebtn,.rzonebtn').forEach(b=>{let z=Number(b.dataset.zone);
+ b.addEventListener('pointerdown',e=>lastPointerType=e.pointerType||'touch');
+ b.onclick=()=>zoneTap(z);
+ b.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&phase==='rotate')setPreview(z,true)});
+ b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&hoverPreview&&previewZone===z){clearPreview();$('rbinfo').textContent=defaultRbInfo()}});
+});
+$('rbgo').onclick=lockFourth;
 $('modalok').onclick=()=>{$('overlay').classList.remove('show');
  if(phase==='payout')setupGame();update()};
 bonusCard=card();
