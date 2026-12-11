@@ -568,7 +568,9 @@ body.bonusmode .cabinet{border-color:#c47a2a;background:linear-gradient(180deg,#
 .cardstage{position:relative;flex:1;display:flex;width:100%;min-height:0}
 .cardstage .numbers{flex:1;width:100%}
 #superlines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible}
-#superlines line{stroke-linecap:round;opacity:.92;filter:drop-shadow(0 0 4px #000c)}
+#superlines line{stroke-linecap:round}
+#superlines line.sl-under{opacity:.22}
+#superlines line.sl-main{opacity:.45}
 #superlines .sl-label{font:900 11px Orbitron;paint-order:stroke;stroke:#08142d;stroke-width:3px}
 .spot.superline{border-color:#ffd66e;border-width:2px;box-shadow:inset 0 0 0 2px #ffd66e88,0 0 8px #ffd66e66}
 .spot.superline:before{content:"✦";top:0;right:2px;font-size:11px;color:#8a5a00;text-shadow:0 0 3px #fff}
@@ -1081,8 +1083,8 @@ function drawSuperLines(){
   let dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,trim=Math.min(a.width,a.height)*.30;
   x1+=dx/len*trim;y1+=dy/len*trim;x2-=dx/len*trim;y2-=dy/len*trim;
   let col=SUPER_COLORS[k%4],w=sl.mult>=3?7:5;
-  h+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#08142d" stroke-width="'+(w+4)+'"/>';
-  h+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="'+w+'"/>';
+  h+='<line class="sl-under" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#08142d" stroke-width="'+(w+3)+'"/>';
+  h+='<line class="sl-main" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="'+w+'"/>';
   let mx=(x1+x2)/2,my=(y1+y2)/2;
   h+='<circle cx="'+mx+'" cy="'+my+'" r="11" fill="#08142d" stroke="'+col+'" stroke-width="2.5"/>';
   h+='<text class="sl-label" x="'+mx+'" y="'+(my+4)+'" text-anchor="middle" fill="'+col+'">×'+sl.mult+'</text>';
