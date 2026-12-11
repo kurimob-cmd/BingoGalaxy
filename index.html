@@ -559,6 +559,9 @@ footer{grid-area:footer}
 .rzonebtn.selected span{color:#08142d}
 .rb-go{min-height:60px;border:0;border-radius:10px;padding:4px 10px;background:linear-gradient(180deg,#ffdf7d,#e68a24);color:#3b1b05;font:900 13px Orbitron;cursor:pointer}
 @media(min-width:761px){.rotatebar{left:50%;right:auto;transform:translateX(-50%);width:min(660px,96vw);border:2px solid var(--gold);border-bottom:0;border-radius:14px 14px 0 0}}
+body.bonusmode{background:radial-gradient(ellipse at top,#7a3405,#2a1202 70%)}
+body.bonusmode .cabinet{border-color:#c47a2a;background:linear-gradient(180deg,#3a1e08,#1d0f04)}
+.ridecycle b{opacity:.35;padding:0 3px}.ridecycle b.on{opacity:1;color:#ffe76a;text-shadow:0 0 10px #ffc94e}
 </style></head>
 <body><main class="machine">
 <header class="marquee"><div class="title">BINGO <span>GALAXY</span></div><div class="subtitle">COSMIC MEDAL CHALLENGE</div></header>
@@ -602,6 +605,7 @@ let bet=0,odds=10,whiteMult=0,oddsUp=1,roulette='',features=[],deadFeatures=new 
 let bonusQueue=0,bonusChain=0,bonusStage=0,colorStage=0,colorBet=0,colorWin=0,resetBonusCard=false;
 let rideBet=0,rideOdds=1.5,rideAvailable=false,rideWin=0,noRideNext=false,rideBlocked=false;
 let returnCount=0,rotationTimer=null,rotationSeconds=0,ballTimer=null,history=[],rotatingCells=new Set();
+let mood=1,rideCycleTimer=null;
 let previewZone=null,previewLineCells=new Set(),rotateCount=0,hoverPreview=false,lastPointerType='touch';
 const ZONE_COLORS=['#ff526c','#55eaff','#65efb1','#ffd66e'];
 function beep(f=440,d=.12){if(!sound)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;g.gain.setValueAtTime(.04,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.start();o.stop(c.currentTime+d)}catch(e){}}
@@ -642,10 +646,10 @@ function featureEvent(){
 function lotteryPerMedal(){
  /* 白色マスで配当(BET×倍率)が階段値未満なら、次BETで必ず1段上がる（実機仕様） */
  if(whiteMult&&bet*whiteMult<odds){stepOdds();return 'ODDS UP → '+(whiteMult?'WHITE BET×'+whiteMult:odds)}
- let r=Math.random();
- if(r<P.oddsUpChance){if(odds>=300)return featureEvent();stepOdds();
+ let r=Math.random(),oc=P.oddsUpChance*mood,fc=P.featureChance/Math.sqrt(mood);
+ if(r<oc){if(odds>=300)return featureEvent();stepOdds();
   return whiteMult?'WHITE ODDS BET×'+whiteMult+'！':'ODDS UP → '+odds}
- if(r<P.oddsUpChance+P.featureChance)return featureEvent();
+ if(r<oc+fc)return featureEvent();
  return '';
 }
 function betMedals(n){
@@ -663,6 +667,8 @@ function betMedals(n){
 function setupGame(){
  if(resetBonusCard){bonusCard=card();bonusMarks.clear();bonusLinesCounted=0;resetBonusCard=false}
  mode=bonusQueue>0?'bonus':'normal';
+ mood=Math.max(.45,Math.min(1.9,mood+(Math.random()-.5)*.35));
+ document.body.classList.toggle('bonusmode',mode==='bonus');
  rideBlocked=noRideNext;noRideNext=false;
  round++;draws=[];marks.clear();returnCount=0;oddsUp=1;roulette='';deadFeatures.clear();previewZone=null;previewLineCells=new Set();rotateCount=0;
  mainCard=card();bet=0;whiteMult=0;superLines=pickSuperLines(2,2,[]);
@@ -786,11 +792,12 @@ function draw(){
   let wait=(slot===2||slot===3)?waitingNumbers():[];
   $('featuremsg').textContent=color+' BALL → '+n+(trig?' / BONUS TRIGGER':'')+(wait.length?' / 待ち: '+wait.join(','):'');
   say(color+' BALL '+n+' IN！'+(trig?' MAIN BINGO TRIGGER':''));
-  if(slot===2){phase='rotate';showWheel(false);rotationSeconds=10;rotateCount=0;previewZone=null;previewLineCells=new Set();
+  if(slot===2){phase='rotate';showWheel(false);rotationSeconds=20;rotateCount=0;previewZone=null;previewLineCells=new Set();
    $('rbinfo').textContent=defaultRbInfo();updateRotateTimer();update();
-   say('🔄 ZONEを回してラインを狙え！残り10秒');
-   $('drawresult').textContent='ZONE ROTATION 10s';
+   say('🔄 ZONEを回してラインを狙え！残り20秒');
+   $('drawresult').textContent='ZONE ROTATION 20s';
    rotationTimer=setInterval(()=>{rotationSeconds--;updateRotateTimer();
+    if(rotationSeconds===10){say('⚠ まもなく移動できなくなるぞ！残り10秒');beep(880,.25)}
     $('drawresult').textContent='ZONE ROTATION '+rotationSeconds+'s';
     if(rotationSeconds<=0)lockFourth()},1000);return}
   if(slot===4){ballTimer=setTimeout(finish,800);return}
@@ -806,7 +813,7 @@ function zones(z){
  return features.includes('5-SPOTS')?five[z]:features.includes('4-DIAMOND')?dia[z]:std[z];
 }
 function defaultRbInfo(){return 'タップでプレビュー（矢印=移動方向・次○=入る数字）、もう一度で回転'}
-function updateRotateTimer(){$('rbtimer').textContent='残り '+rotationSeconds+'s';$('rbbar').style.width=(rotationSeconds*10)+'%'}
+function updateRotateTimer(){$('rbtimer').textContent='残り '+rotationSeconds+'s';$('rbbar').style.width=(rotationSeconds*5)+'%'}
 function lineStatusText(wins,waits){return (wins.length?wins.map(w=>w.len+'スポット'+(w.mult>1?'×'+w.mult:'')).join('/')+' 成立中！':'ラインなし')+' / 待ち: '+(waits.length?waits.join(','):'なし')}
 function simulateRotate(z){
  let p=zones(z),v=p.map(i=>mainCard[i]),saved=mainCard.slice();
@@ -899,6 +906,7 @@ function lock(){
  if(phase==='rotate')return lockFourth();
  if(phase!=='bet')return;
  if(mode==='normal'&&bet<10)return say('まず+10でエントリー！');
+ if(mode==='ride'){clearInterval(rideCycleTimer);rideCycleTimer=null;say('RIDE ODDS ×'+rideOdds+' 確定！')}
  if(mode==='normal'&&Math.random()<P.rouletteChance)roulette=Math.random()<.5?'SUPER':'HYPER';
  phase='draw';renderFeatures();update();showWheel(true);
  say(roulette?'ROULETTE CHANCE '+roulette+'！':'BET締切！抽選開始');draw();
@@ -906,10 +914,13 @@ function lock(){
 function rideStart(){
  if(phase!=='bet'||mode!=='normal'||!rideAvailable||rideBlocked||bonusQueue>0)return;
  mode='ride';rideBet=Math.min(rideWin,1000);credits-=rideBet;bet=rideBet;
- rideOdds=[1.5,2,3,5][rand(4)];features=[];deadFeatures.clear();
+ rideOdds=1.5;features=[];deadFeatures.clear();
+ clearInterval(rideCycleTimer);let ri=0;
+ rideCycleTimer=setInterval(()=>{ri=(ri+1)%4;rideOdds=[1.5,2,3,5][ri];renderOdds();
+  $('oddsdisp').textContent='RIDE ROULETTE ×'+rideOdds+'（LOCKで止める）'},130);
  superLines=pickSuperLines(2,2,[]);rideAvailable=false;
  renderFeatures();renderCards();update();
- say('RIDE GAME！'+rideBet+'枚を全BET。3 SPOT ×'+rideOdds+' / 4 SPOT ×'+(rideOdds*3)+' / 5 SPOT ×'+(rideOdds*8)+'。LOCKで開始！');
+ say('RIDE GAME！'+rideBet+'枚を全BET。オッズルーレット回転中…LOCKで止めて開始！');
  beep(760,.2);
 }
 function renderFeatures(){
@@ -947,7 +958,7 @@ function renderOdds(){
  let base=baseOdds(),five=(!whiteMult&&odds===300)?3000:base*8;
  $('oddstag').textContent=mode==='ride'?('RIDE ×'+rideOdds):('ODDS '+(whiteMult?'BET×'+whiteMult:odds)+' '+oddsColorName());
  $('oddspay').innerHTML=mode==='ride'
-  ?('3 SPOT <b>BET×'+rideOdds+'</b> / 4 SPOT <b>×'+(rideOdds*3)+'</b> / 5 SPOT <b>×'+(rideOdds*8)+'</b><br>JP BET×50 / SUPER JP 30,000')
+  ?('<span class="ridecycle">'+[1.5,2,3,5].map(v=>'<b class="'+(v===rideOdds?'on':'')+'">×'+v+'</b>').join('')+'</span><br>3 SPOT <b>BET×'+rideOdds+'</b> / 4 SPOT <b>×'+(rideOdds*3)+'</b> / 5 SPOT <b>×'+(rideOdds*8)+'</b><br>JP BET×50 / SUPER JP 30,000')
   :('3 SPOT <b>'+base.toLocaleString()+'</b> / 4 SPOT <b>'+(base*3).toLocaleString()+'</b> / 5 SPOT <b>'+five.toLocaleString()+'</b><br>白色マス 50=×2 150=×6 290=×16（BET倍率）');
  let cd='<small>NOW</small>';
  for(let i=0;i<5;i++){let d=draws[i];
@@ -979,7 +990,7 @@ $('creditadd').onclick=()=>{credits+=100;update();toast('練習用メダル +100
 $('ride').onclick=rideStart;
 $('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♫':'♪';toast(sound?'SOUND ON':'SOUND OFF')};
 $('help').onclick=()=>{$('modalTitle').textContent='HOW TO PLAY';
- $('modalText').textContent='+10でエントリー（最低10枚）。BETするたびにオッズとFEATUREが抽選され、オッズが3スポット配当になる。緑3球→黄/緑→赤/緑、RETURNは色も番号も再抽選。3球確定後10秒間ZONE操作（画面下の大きなA〜Dボタン。タップでプレビュー、もう一度タップで回転。回数は無制限）。3スポット以上の連続が配当、スーパーラインは2倍。ビンゴを成立させた3〜5球目の番号がBONUS CARDに反映され、5並びで次ゲーム無料ボーナス。ライドは通常ゲームの獲得メダルを全BET。';
+ $('modalText').textContent='+10でエントリー（最低10枚）。BETするたびにオッズとFEATUREが抽選され、オッズが3スポット配当になる。緑3球→黄/緑→赤/緑、RETURNは色も番号も再抽選。3球確定後20秒間ZONE操作（残り10秒で警告）（画面下の大きなA〜Dボタン。タップでプレビュー、もう一度タップで回転。回数は無制限）。3スポット以上の連続が配当、スーパーラインは2倍。ビンゴを成立させた3〜5球目の番号がBONUS CARDに反映され、5並びで次ゲーム無料ボーナス。ライドは通常ゲームの獲得メダルを全BET。';
  $('overlay').classList.add('show')};
 document.querySelectorAll('.zonebtn,.rzonebtn').forEach(b=>{let z=Number(b.dataset.zone);
  b.addEventListener('pointerdown',e=>lastPointerType=e.pointerType||'touch');
