@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080d20"><title>BINGO GALAXY - MEDAL GAME</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d20"><title>BINGO GALAXY - MEDAL GAME</title>
 <meta property="og:title" content="BINGO GALAXY - MEDAL GAME">
 <meta property="og:description" content="BINGO GALAXY - MEDAL GAME">
 <meta property="og:type" content="website">
@@ -576,20 +576,30 @@ body.bonusmode .cabinet{border-color:#c47a2a;background:linear-gradient(180deg,#
 .spot.superline:before{content:"✦";top:0;right:2px;font-size:11px;color:#8a5a00;text-shadow:0 0 3px #fff}
 .superlegend{font:700 9px 'Noto Sans JP';color:#ffe28b;text-align:center;margin-top:4px;line-height:1.4}
 .superlegend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin:0 2px 2px 6px}
+/* a11y: core controls keep a minimum tap size even in the compact cabinet */
+.zonebtn,.rzonebtn{min-height:44px}
+.controlbar .ridebtn{min-height:44px;min-width:56px}
+.controlbar .cb-btn{min-height:44px;flex-basis:44px;width:44px}
+.modal button{min-height:44px;min-width:44px}
+#message{font-size:11px}
+.zonebtn span{font-size:9px}
+footer{font-size:9px;color:#93a9c9}
+:focus-visible{outline:3px solid #ffd66e;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ball.fly{opacity:0}}
 </style></head>
 <body><main class="machine">
 <header class="marquee"><div class="title">BINGO <span>GALAXY</span></div><div class="subtitle">COSMIC MEDAL CHALLENGE</div></header>
-<div class="statusbar"><div class="credits"><div class="medalbox"><small>MEDAL CREDIT</small><strong id="credits">500</strong></div><div class="medalbox"><small>LAST WIN</small><strong id="lastwin">0</strong></div><button class="mini creditadd" id="creditadd" title="練習用メダルを100枚追加">+100</button></div><div class="roundinfo">ROUND <b id="round">00</b><br><span id="phase">BET TIME</span></div></div>
+<div class="statusbar"><div class="credits"><div class="medalbox"><small>MEDAL CREDIT</small><strong id="credits">500</strong></div><div class="medalbox"><small>LAST WIN</small><strong id="lastwin">0</strong></div><button class="mini creditadd" id="creditadd" title="練習用メダルを100枚追加" aria-label="練習用メダルを100枚追加">+100</button></div><div class="roundinfo">ROUND <b id="round">00</b><br><span id="phase">BET TIME</span></div></div>
 <section class="cabinet quad q-card"><div class="sectionhead"><b>MAIN BINGO CARD</b><span class="tag" id="cardtag">YOUR CARD</span></div><div class="cardwrap"><div class="cardstage" id="cardstage"><div class="numbers" id="maincard"></div><svg id="superlines" aria-hidden="true"></svg></div></div><div class="superlegend" id="superlegend"></div><div class="boardtools"><button class="zonebtn" data-zone="0" style="--zc:#ff526c">A ↻<span>左上ZONE</span></button><button class="zonebtn" data-zone="1" style="--zc:#55eaff">B ↻<span>右上ZONE</span></button><button class="zonebtn" data-zone="2" style="--zc:#65efb1">C ↻<span>左下ZONE</span></button><button class="zonebtn" data-zone="3" style="--zc:#ffd66e">D ↻<span>右下ZONE</span></button></div></section>
 <section class="cabinet quad q-odds"><div class="sectionhead"><b>ODDS TABLE</b><span class="tag" id="oddstag">ODDS 10</span></div><div class="oddsgrid" id="oddsgrid"></div><div class="oddspay" id="oddspay"></div></section>
 <section class="cabinet quad q-draws"><div class="sectionhead"><b>WINNING NUMBERS</b><span class="tag">当選番号</span></div><div class="curdraws" id="curdraws"></div><div id="history" class="history"></div><div class="bonusmini"><div class="sectionhead"><b>BONUS CARD</b><span class="tag" id="bonusstatus">STANDBY</span></div><div class="bonusgrid" id="bonuscard"></div><div class="payout" id="bonusinfo"></div></div></section>
 <section class="cabinet quad q-feature"><div class="sectionhead"><b>FEATURE</b><span class="tag">ACTIVE LIGHTS</span></div><div class="features" id="features"></div><div class="message" id="featuremsg"></div></section>
-<div class="message" id="message">+10でエントリー。BETするたびオッズとFEATUREが抽選！</div>
-<div class="controlbar"><div class="cb-bet"><small>BET (ENTRY 10)</small><strong id="bet">0</strong><small id="oddsdisp">ODDS 10</small></div><button class="mini cb-btn" id="addbet" title="1枚BET">+1</button><button class="mini cb-btn" id="add100" title="10枚BET">+10</button><button class="start" id="start">LOCK BET &amp; DRAW</button><button class="ridebtn" id="ride" disabled>★ RIDE</button><button class="mini cb-btn" id="sound">♫</button><button class="mini cb-btn" id="help">?</button></div>
+<div class="message" id="message" aria-live="polite">+10でエントリー。BETするたびオッズとFEATUREが抽選！</div>
+<div class="controlbar"><div class="cb-bet"><small>BET (ENTRY 10)</small><strong id="bet">0</strong><small id="oddsdisp">ODDS 10</small></div><button class="mini cb-btn" id="addbet" title="1枚BET" aria-label="1枚BET">+1</button><button class="mini cb-btn" id="add100" title="10枚BET" aria-label="10枚BET">+10</button><button class="start" id="start">LOCK BET &amp; DRAW</button><button class="ridebtn" id="ride" disabled>★ RIDE</button><button class="mini cb-btn" id="sound" aria-label="サウンド切替" aria-pressed="true">♫</button><button class="mini cb-btn" id="help" aria-label="遊び方">?</button></div>
 <div class="rotatebar" id="rotatebar"><div class="rb-guide"><span class="rb-title">🔄 ZONEを回してラインを狙え！</span><span class="rb-timer" id="rbtimer">10s</span></div><div class="rb-bar"><i id="rbbar" style="width:100%"></i></div><div class="rb-info" id="rbinfo">タップでプレビュー、もう一度タップで回転</div><div class="rb-btns"><button class="rzonebtn" data-zone="0" style="--zc:#ff526c">A ↻<span>左上</span></button><button class="rzonebtn" data-zone="1" style="--zc:#55eaff">B ↻<span>右上</span></button><button class="rzonebtn" data-zone="2" style="--zc:#65efb1">C ↻<span>左下</span></button><button class="rzonebtn" data-zone="3" style="--zc:#ffd66e">D ↻<span>右下</span></button><button class="rb-go" id="rbgo">4球目へ ▶</button></div></div>
 <footer>SEGA-STYLE MEDAL BINGO SIMULATOR · FAN-MADE BROWSER GAME</footer></main>
 <div class="wheelpop" id="wheelpop"><section class="cabinet drawpanel"><div class="sectionhead"><b>COSMIC BALL LOTTERY</b><span class="tag" id="ballphase">READY</span></div><div class="wheel" id="wheel"><div class="hub">BG</div><div class="ball" id="ball"></div></div><div class="drawresult" id="drawresult">READY FOR LAUNCH</div><div class="ballcount" id="ballcount">BALL 0 / 5</div><div class="drawlog" id="drawlog"><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></div></section></div>
-<div class="toast" id="toast"></div><div class="overlay" id="overlay"><div class="modal"><h2 id="modalTitle">BINGO!</h2><p id="modalText"></p><button id="modalok">CONTINUE</button></div></div>
+<div class="toast" id="toast" aria-live="polite"></div><div class="overlay" id="overlay" role="dialog" aria-label="お知らせ"><div class="modal"><h2 id="modalTitle">BINGO!</h2><p id="modalText"></p><button id="modalok">CONTINUE</button></div></div>
 <script>
 (()=>{
 'use strict';
@@ -963,7 +973,7 @@ function simulateRotate(z){
  mainCard=saved;return{wins,waits,cells};
 }
 function markSelectedZone(){
- document.querySelectorAll('.rzonebtn,.zonebtn').forEach(b=>b.classList.toggle('selected',previewZone!==null&&Number(b.dataset.zone)===previewZone));
+ document.querySelectorAll('.rzonebtn,.zonebtn').forEach(b=>{const on=previewZone!==null&&Number(b.dataset.zone)===previewZone;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on)});
 }
 function setPreview(z,hover){
  if(phase!=='rotate')return;
@@ -1163,7 +1173,7 @@ $('addbet').onclick=()=>betMedals(1);
 $('add100').onclick=()=>betMedals(10);
 $('creditadd').onclick=()=>{credits+=100;update();toast('練習用メダル +100')};
 $('ride').onclick=rideStart;
-$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♫':'♪';toast(sound?'SOUND ON':'SOUND OFF');
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♫':'♪';$('sound').setAttribute('aria-pressed',sound);toast(sound?'SOUND ON':'SOUND OFF');
  if(sound){ensureAudio();if(bgmGain)bgmGain.gain.setTargetAtTime(.16,audioCtx.currentTime,.05);startBGM()}
  else{stopBGM();if(bgmGain&&audioCtx)bgmGain.gain.setTargetAtTime(0,audioCtx.currentTime,.03)}};
 $('help').onclick=()=>{$('modalTitle').textContent='HOW TO PLAY';
