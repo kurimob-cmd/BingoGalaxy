@@ -40,10 +40,6 @@ https://kurimob-cmd.github.io/BingoGalaxy/
 
 `index.html` をブラウザで開くだけです。外部Webフォントを除き、追加ライブラリやビルド工程は不要です。
 
-## GitHub Pages
-
-mainブランチのルートを公開する設定を想定しています。mainへのpush後、GitHub Pagesの標準ビルド・デプロイが実行されます。
-
 ## Accuracy / known approximations
 
 公開されているルール説明をもとに主要なゲームフロー・配当・FEATURE・ボーナス・ライドを実装していますが、以下は実機との完全一致を確認できていない近似部分です。
